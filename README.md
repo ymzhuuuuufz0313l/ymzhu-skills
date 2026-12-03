@@ -17,9 +17,10 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「派子代理 / 分发 subagent / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律五条 + 并发纪律 |
 | 「记录变更 / 更新 CHANGES / 生成 REVIEW / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 双签名例外 |
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
+| **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故） |
 | 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
 
-> 路由失效的典型症状：**没加载 skill 就开始手改站点/图**。凡任务里出现"站点 / 页面 / 图 / donut / 归档 / 推送 / 审计"任一词，先回到本表。
+> 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。
 
 
 
@@ -84,4 +85,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-11-24 16:52 -->
+<!-- ymzhu 2026-12-02 16:58 -->

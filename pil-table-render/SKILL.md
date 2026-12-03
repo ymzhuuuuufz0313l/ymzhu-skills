@@ -1,11 +1,18 @@
 ---
 name: pil-table-render
-description: PIL（Pillow）表格图 / 对比图渲染规范，含两套规范——一、PowerPro / teal 表头表格图（字体一致性、基线对齐、标题表头、评审避坑）；二、STA csv 表格图（PT summary csv → 2M23 to-signoff 同款表格图）+ 功耗/违例模块对比条形图与组成环形图（matplotlib）。触发词："PIL"、"表格图"、"render_table"、"PowerPro"、"六组图"、"对比图渲染"、"表格 PNG"、"文字对齐"、"基线对齐"、"抄作业图"、"to-signoff 样式图"、"csv 转表格图"、"setup/hold 结果图"、"skew 表格图"、"功耗图"、"组成图"、"对比图"、"条形图"、"环形图"、"donut"。
+description: PIL（Pillow）表格图 / 对比图渲染规范，含两套规范——一、PowerPro / teal 表头表格图（字体一致性、基线对齐、标题表头、评审避坑）；二、STA csv 表格图（PT summary csv → 2M23 to-signoff 同款表格图）+ 功耗/违例模块对比条形图与组成环形图（matplotlib）。触发词：**"PNG"（裸词即命中：只要任务要出 PNG 位图，不论图型，必须加载本 skill——2026-12-02 ymzhu 指令）**、"位图"、"SVG PNG 都要"、"超采样"、"图糊/不清晰"、"PIL"、"表格图"、"render_table"、"PowerPro"、"六组图"、"对比图渲染"、"表格 PNG"、"文字对齐"、"基线对齐"、"抄作业图"、"to-signoff 样式图"、"csv 转表格图"、"setup/hold 结果图"、"skew 表格图"、"功耗图"、"组成图"、"对比图"、"条形图"、"环形图"、"donut"。
 ---
 
 # PIL 表格图渲染规范
 
 > 本文件含**两套互不混用**的表格图规范：做 PowerPro / teal 表头表格图看「一、」，做 STA csv 表格图（2M23 to-signoff 风格）或 matplotlib 组成图/对比图看「二、」。两套规范冲突时（如逐字符 `draw_mixed` 混排、数值精度），**按所做的图属于哪一类选对应小节**，不要跨节混用规则。
+
+## 零、出 PNG 前先读（2026-12-02 ymzhu 指令，两次糊图事故后置顶）
+
+1. **超采样 `G.S = 4`**（`import _gen_be_review_images as G` 后**立刻显式赋值** `G.S = 4`——模块默认是 2，不覆盖就是糊图；字体在 `_font()` 调用时乘 S，所以覆盖即全局生效）。PNG 像素尺寸 = SVG 逻辑尺寸 × 4。
+2. **禁 rsvg-convert / cairosvg 直出**：没有规范字体（Consolas + 微软雅黑）与度量，必糊。PIL 走 `G.*` 字体族；SVG→PNG 一律 **Edge 无头 `--force-device-scale-factor=2`**（`render_png_1118v1.py` 流程）。
+3. 交图前**裁一块 1:1 像素目检**字形边缘；只看缩略预览不算。
+4. 本 skill 与 `blueprint-ui-style` **可叠加**：后者管布局/配色/归档，**PNG 渲染方法只认本文件**。
 
 ## 一、PowerPro / teal 表头表格图
 
@@ -144,4 +151,4 @@ plt.rcParams['axes.unicode_minus'] = False
 - 中文标签用 `\n` 控制宽度
 - 需要安装 matplotlib：`pip install matplotlib`
 - 环形图口径不变式（Σ片==中心、分母==中心、残差片显式登记、负残差 SystemExit）**规则本体见 `blueprint-ui-style/references/figure-pipeline.md` §4**，此处不重复；2M23 独立交付图同样适用该不变式。
-<!-- ymzhu 2026-11-24 16:53 -->
+<!-- ymzhu 2026-12-02 16:59 -->
