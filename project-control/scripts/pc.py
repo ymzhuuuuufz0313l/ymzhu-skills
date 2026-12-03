@@ -12,7 +12,7 @@ init 只建缺失的目录和 README、写配置、把本脚本同步一份到 s
 配置文件 script/gates/repo_layout.json；白名单 = roundtrip + GITHUB/内部分享/外部分享 + tools
 + exceptions + root_files + hidden。
 check 的判据：根目录只含白名单；GITHUB 根只许 README.md 和登记的文件夹；内部分享与外部分享的
-日期文件夹（YYYYMMDD）下只许 NN.中文说明/ 且含 readme.md；外部分享里只有 md；项目文件夹含 README.md。
+日期文件夹（YYYYMMDD）下只许 NN.中文说明/ 且含 readme.md；条目内允许配套代码/图片/数据（2026-12-03）；项目文件夹含 README.md。
 """
 import argparse
 import collections
@@ -117,7 +117,7 @@ def readme_for(kind, name, cfg):
                 "| 项目文件夹 | 小写加下划线，必须有 README.md，内部不限类型 |\n\n"
                 "readme.md 第一行写结论，然后是背景、方法、证据路径。规则全文见 project-control skill。\n%s" % md_sign())
     if kind == "external":
-        return ("# 外部分享\n\n发给同事的 md。下面只有 YYYYMMDD/NN.中文说明/readme.md，内容全是 md；图片用外链或放 GITHUB/IMAGE。\n\n"
+        return ("# 外部分享\n\n发给同事的内容。下面是 YYYYMMDD/NN.中文说明/，每个条目必有 readme.md（介绍这个条目是什么）；条目内可有多份 md 与配套的代码 / 图片 / 数据，readme 说清每个文件是什么即可。\n\n"
                 "## 台账\n\n| 日期 | 主题 | 收件人 | 对应的内部分享链接 |\n|---|---|---|---|\n%s" % md_sign())
     if kind == "script":
         return ("# script\n\n工具写入区：人和 agent 都不往根上手工放报告。根上只允许四类——闸门代码；回传包机器产物（固定文件名模式）；"
@@ -298,11 +298,7 @@ def cmd_check(root, cfg=None, cfg_path=None):
                 errs.append("%s 条目名缺中文说明：%s" % (label, e))
             if not any(x.lower() == "readme.md" for x in os.listdir(p)):
                 errs.append("%s 条目缺 readme.md：%s" % (label, e))
-            if md_only:
-                for dp, dn, fn in os.walk(p):
-                    for f in fn:
-                        if not f.lower().endswith(".md"):
-                            errs.append("外部分享只许 md：%s" % os.path.relpath(os.path.join(dp, f), root).replace("\\", "/"))
+            # 2026-12-03 ymzhu：条目内允许配套代码/图片/数据（readme 是介绍，不是唯一内容）
 
     def check_share(name, md_only):
         d = os.path.join(root, name)
@@ -365,4 +361,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# ymzhu 2026-11-24 17:04
+# ymzhu 2026-12-03 14:09

@@ -58,7 +58,7 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 | 一次性分析报告、体检、审计、评审 | `内部分享/YYYYMMDD/NN.中文说明/readme.md` |
 | 多篇相关、带工具或数据的项目 | `内部分享/<项目名>/` |
 | subagent、agent 之间的交接与问答记录 | `内部分享/YYYYMMDD/NN.中文说明/` |
-| 发给同事的 md | `外部分享/YYYYMMDD/NN.中文说明/readme.md` |
+| 发给同事的 md（及其配套代码 / 图片 / 数据） | `外部分享/YYYYMMDD/NN.中文说明/readme.md` + 同目录配套文件 |
 | 对外发布物（PPT、图、issue 汇总） | `GITHUB/PPT/`、`GITHUB/IMAGE/`、`GITHUB/ISSUE/` |
 | 变更记录 | `修改记录/` |
 | 闸门代码、回传包机器产物、还会再跑的脚本 | `script/` |
@@ -79,7 +79,7 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 - readme.md 第一行写结论，然后是背景、方法、证据路径。
 - 迁入的项目在 README 顶部加一行"本目录原位于 `<旧路径>`，<日期> 迁入"。
 
-**外部分享**：README.md 是台账（日期 / 主题 / 收件人 / 对应的内部分享链接）；下面只有 `YYYYMMDD/NN.中文说明/readme.md`，内容全是 md；图片用外链或放 `GITHUB/IMAGE/`。
+**外部分享**：README.md 是台账（日期 / 主题 / 收件人 / 对应的内部分享链接）；下面是 `YYYYMMDD/NN.中文说明/`，**每个条目必有 `readme.md`**（介绍这个条目是什么）。**readme 不是唯一内容**（2026-12-03 ymzhu 拍板）：条目内可以有多份 md（专题、清单、分析各一份），也可以放与 md 配套的代码（`.v` 改后快照、`.py` 生成器）、图片、数据文件（`.xlsx` / `.csv`）——**只要 readme 说清每个文件是什么、为什么在这**。判据只有三条：条目名 `NN.中文说明` 合规、必有 `readme.md`、readme 里有配套文件的说明。不要求"全是 md"。 **配套代码一律英文注释**（2026-12-03 ymzhu：分享目录的代码同事直接看，`//`/`#`/`/* */` 内不写中文；md 保持现有中文形式不变）。
 
 **GITHUB**：对外发布物的暂存区。根上只有 README.md 和文件夹（PPT、IMAGE、ISSUE），每个文件夹用自己的 README.md 说明用途（空文件夹靠 README 占位）。网站本体在站点仓库，发布走 team-share skill；GITHUB 里不建站点副本。
 
@@ -89,9 +89,16 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 
 **plan**：计划文件目录，.gitignore 忽略 `plan/*.md`（dated-plan-mode 自动同步）。
 
+**分享目录配套代码规范（内部分享 / 外部分享通用，2026-12-03 ymzhu 定）**
+
+- **注释语言**：条目内放的代码文件（`.v` / `.sv` / `.py` / `.tcl` / `.sh` 等）**注释一律英文**——分享目录的代码是给同事直接读的，与 HDL 工作区代码同标准。文件尾签名 `// ymzhu YYYY-MM-DD HH:MM` 照旧。
+- **md 不变**：中文、现有表格 + 引用块 + 全角～的形式保持，不因为代码用英文就改 md 语言。
+- **不做机器门**：注释语言是约定不是判据，`pc.py check` 不扫注释；靠 review 时肉眼核（新加块 0 行中文即合规）。
+- **快照 vs 修改稿**：条目内的 `.v` 若是 HDL 改后快照，须与 HDL 当前版逐字节相同（`diff` 为空）；若是修改稿（HDL 未动），readme 里写明"未进 HDL、待 overlay"。
+
 ## 6. 自检与验证
 
-- `python script/gates/pc.py check`：根目录白名单、GITHUB 根只许 README + 文件夹、内部分享与外部分享的日期文件夹只许 `NN.中文说明/` 且含 readme.md、外部分享只含 md、项目文件夹含 README.md。任何一项不满足即 exit 1。preflight 调用它。
+- `python script/gates/pc.py check`：根目录白名单、GITHUB 根只许 README + 文件夹、内部分享与外部分享的日期文件夹只许 `NN.中文说明/` 且含 readme.md（条目内部文件类型不限，2026-12-03 起）、外部分享顶层只含 README + 日期文件夹、项目文件夹含 README.md。任何一项不满足即 exit 1。preflight 调用它。
 - 整理后的验证清单：preflight L0 verdict=pass；check 全绿；AGENTS.md、README、docs 索引里的相对链接逐个打开；受影响的 skill 各做一次冒烟（路径存在、脚本可跑）；推送后 `git log --stat -1` 文件数与暂存数一致。
 
 ## 7. 工程档案
@@ -108,4 +115,4 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 - project-init：生成 AGENTS.md 等上下文文档。新工程的顺序是先 project-control init 建目录，再 project-init 写文档
 - version-archive、local-simulation、dated-plan-mode：各自管理特例目录、仿真目录、计划目录
 
-<!-- ymzhu 2026-11-24 16:30 -->
+<!-- ymzhu 2026-12-03 14:14 -->
