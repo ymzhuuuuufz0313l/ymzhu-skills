@@ -25,7 +25,7 @@ description: >-
 | L0 | 文档/注释 | 签名 + CHANGES |
 | L1 | 非功能性 RTL | + iverilog + verilator lint |
 | L2 | 功能性 RTL | + `*_review.json`（critical==0 && high<=1，且新于最后 RTL 改动） |
-| L3 | 重定时/时序敏感 | + `*_trace.json`（Workflow C）+ `*_tb.json` 对拍证据 |
+| L3 | 重定时/时序敏感 | + `*_trace.json`（Workflow C）；对拍 TB 不再要求（ymzhu 2026-12-04 撤销） |
 
 级别由 agent 判定，用户可否决；级别写进提交信息。
 
@@ -64,7 +64,7 @@ python script/gates/overlay_check.py post --package SYNTHESIS --paths SYNTHESIS/
 
 ## 事故依据
 
-- 2026-09-29 G13 双事故：静态"几何保持"推演全过后动态回归才暴露 → L3 强制对拍 TB。
+- 2026-09-29 G13 双事故：静态"几何保持"推演全过后动态回归才暴露 → 当时定了 L3 强制对拍 TB；**2026-12-04 ymzhu 撤销**（「TB不用跑 谁让你跑的？ 把这个规则给我删了」），L3 只要求 Workflow C，结论须标注"基于静态文本分析、未跑仿真"。
 - 2026-10-28 回传包漏采（changed-list 不全）→ diff-first 强制（`pack_diff.py`）。
 - 2026-11-13 overlay 多路径 `git add` 失败漏推 → `overlay_check.py post --commit` 的 `git log --stat` 自检。
 - 2026-11-18 先 `git add` 后跑 preflight → 暂存区被清空、33 个文件只提交 2 个 → 顺序条款（见上节第 1 条）。
@@ -79,4 +79,4 @@ python script/gates/overlay_check.py post --package SYNTHESIS --paths SYNTHESIS/
 - **目录自检并入闸门**：preflight 每次都会跑 `script/gates/pc.py check`（根目录白名单、GITHUB 根、内部分享/外部分享日期文件夹的 `NN.中文说明/` + readme.md），不合规记 `layout` FAIL；并顺手刷新 `script/README.md` 的索引（`layout-index`，只告警不判红）。规则见 `project-control` skill。
 - **搬家不算更新**：git 识别出的纯改名（R100，内容未变）不再逐个查签名和逐文件 CHANGES 覆盖，scope 行会单独报“另有 N 个为搬家/纯改名”。从未入过库、整批搬来的旧内容（以及此前就未入库的历史遗留）用 `--moves <清单>` 指定，清单每行一个路径前缀，豁免有据可查；清单放 `script/gates/`（`script/gates/reports/` 被忽略，放那里查不到）。
 - **中文路径修正**：枚举改动时加 `core.quotepath=false`。此前 `修改记录/`、`内部分享/` 这类中文路径会被 git 输出成八进制转义，脚本找不到文件就按“删除类改动”静默跳过——现在按真实名字检查。
-<!-- ymzhu 2026-11-24 17:15 -->
+<!-- ymzhu 2026-12-04 11:24 -->
