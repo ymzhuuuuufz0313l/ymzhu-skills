@@ -8,6 +8,7 @@ description: Trigger plan mode and inform the agent that a user hook auto-synchr
 ## Trigger
 
 When the user asks to enter plan mode (e.g. "进入planmode", "planmode", "计划模式", "进入计划模式", "开始计划模式"), activate the plan-mode workflow below.
+Use plan mode for multi-module or multi-file changes, or when an approval record must be kept. For a single-file change, confirm the approach in the conversation and edit directly (ymzhu, 2026-12-04).
 
 ## Workflow
 
@@ -41,4 +42,4 @@ When the user asks to enter plan mode (e.g. "进入planmode", "planmode", "计�
 | "planmode，文件名叫 api_design" | `C:\Users\zhuyanming\.kimi\plans\black-widow-thor-mrfantastic.md` | `E:\project\HK1V11\plan\0629_p2_black-widow-thor-mrfantastic.md` |
 | "进入计划模式" | `C:\Users\zhuyanming\.kimi\plans\storm-cyclops-jeangrey.md` | `{cwd}\plan\0629_p3_storm-cyclops-jeangrey.md` |
 
-<!-- ymzhu 2026-11-18 14:32 -->
+<!-- ymzhu 2026-12-04 14:18 -->

@@ -86,7 +86,7 @@ When summarizing work for the daily record, **only include items that represent 
 Do **not** include the following unless the user explicitly asks:
 
 - ❌ Script refactoring details (e.g. how a script was rewritten, option added, internal logic changed)
-- ❌ Documentation-only updates (e.g. `CHANGES.md`, `REVIEW.md`, internal notes)
+- ❌ Documentation-only updates (e.g. `CHANGES.md`, internal notes)
 - ❌ Non-public / project-management artifacts that are not part of the deliverable
 
 If a script or doc change is tightly coupled with a functional result (e.g. "新增 case 已加入 `case_list.txt` 使其可被回归调用"), mention only the functional outcome, not the file-edit detail.
@@ -283,4 +283,4 @@ assign signal = a & b;
 - 🟡 pending confirmation / low-risk observation
 - 🔵 resolved / closed
 
-<!-- ymzhu 2026-11-18 14:32 -->
+<!-- ymzhu 2026-12-04 14:22 -->

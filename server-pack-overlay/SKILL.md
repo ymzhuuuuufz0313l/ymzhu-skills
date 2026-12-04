@@ -9,7 +9,7 @@ description: 服务器回传压缩包（PACK_TAR_xxx.tar.gz）搬回本机的提
 > **核心原则：合并式覆盖——同名文件覆盖、新增文件添加、本地独有文件保留；禁止暴力文件夹整替**（本地可能有只在本机用的脚本，整替会误删）。
 > **diff-first（2026-11-05 起强制）：覆盖哪些文件由人拍板，agent 只跑脚本、报全集、执行批准清单，不得自行取舍。**
 > **覆盖后必过 overlay 校验（2026-11-16 起）：`pack_diff.py --apply` 只保证"没多覆盖"，不保证"没漏提交"。提交前后各跑一次 `script/gates/overlay_check.py`，A/D/R 一律 FAIL，详见 §0B。**
-> **交付级 = L0/L1（见 hk1v11-delivery-gate）：包 overlay 不跑 L2 对抗评审、不跑 L3 信号追踪，也不生成 REVIEW.md；但签名 + CHANGES + 提交且推送三条不可省。**
+> **交付级 = L0/L1（见 hk1v11-delivery-gate）：包 overlay 不跑 L2 对抗评审、不跑 L3 信号追踪；但签名 + CHANGES + 提交且推送三条不可省。**
 
 ## 0A. diff-first 强制流程（v2，2026-11-05 起取代"agent 自行选文件"）
 
@@ -170,4 +170,4 @@ FPGA、APR 两类回传目录沿用本 skill 的同一套纪律（PACK_TAR、dif
 **license 锁节点**：默认节点报 not enabled 时，指定到跑过综合的节点重试：`bsub -I -m node043 'source /eda/env/syn1709.cshrc && dc_shell -f run.tcl'`（dc_shell 0930 实测 node043 可用）。
 
 **交互探针必须复刻完整 setup 链（0930 探针污染教训）**：在 bsub 节点上做增量精修/what-if 实验时，只 source design.set + clk_period + ip_cons **不够**——必须补齐 `dont_use_all.tcl`（流程禁用 *SFF*/*X05* 等单元族；漏 source 会导致 DC 自由使用禁用单元，实验数字成为"放宽规则的上界"，不代表生产环境）。完整链：design.set → clk_period.tcl → ip_cons → **dont_use_all.tcl** → 目标库 target/link_library 设置 → read_ddc/网表 → 实验。库限制在 `SYNTHESIS/common/tcl_dir/dc/dont_use_all.tcl`。
-<!-- ymzhu 2026-11-24 16:52 -->
+<!-- ymzhu 2026-12-04 14:22 -->

@@ -24,7 +24,7 @@ description: 自解压部署脚本（paste-and-run installer）工作模式：�
 | 单个文件 + 有 ssh 通道 | 直接 `ssh_upload`（见 workflow-maintainer 场景 3），不要用本模式 |
 | 少量文件 + 有 ssh 通道 | tar 打包 → `ssh_upload` → `ssh_exec` 解压 |
 | **无 ssh 通道 / 只能粘贴文本** | **本模式：generator + installer 双文件** |
-| 与 REVIEW.md 流程的衔接 | 本模式的 installer 也是"回传物"。回传前先按 workflow-maintainer 场景 3 生成 `REVIEW.md`；generator 生成的本地文件照常记入 `CHANGES.md`；installer 部署成功后，把服务器侧 `OK ... md5 ...` 输出贴回 REVIEW.md 作为回执 |
+| 与变更记录的衔接 | 本模式的 installer 也是"回传物"。generator 生成的本地文件照常记入 `CHANGES.md`；installer 部署成功后，把服务器侧 `OK ... md5 ...` 输出贴回 `修改记录/CHANGES.md` 对应条目作为回执 |
 
 ## 核心思想：generator → installer 双文件模式
 
@@ -169,4 +169,4 @@ main()
 | `E:/project/HV2M23/DV_TCON_C/gen_descramble_netlist.py` | 第三代全家桶版：generator 先在本地生成 case 目录（正则改 RTL），再打包成带 relpath 的 installer，末尾 selftest 跑进临时目录逐文件 md5 对比；GBK 陷阱当日修复的实例 |
 | `E:/project/HV2M23/DV_TCON_C/deploy_descramble_netlist.py` | 对应 installer：目录型 payload（`case/file` 相对路径），`(md5, size, blob)` 三元组，case 目录已存在即拒绝覆盖 |
 
-<!-- ymzhu 2026-11-06 14:30 -->
+<!-- ymzhu 2026-12-04 14:24 -->

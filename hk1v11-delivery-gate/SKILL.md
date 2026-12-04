@@ -14,9 +14,8 @@ description: >-
 
 ## 铁律
 
-1. **交付完成与 VM/服务器无关**：完成 = `preflight` pass + `REVIEW.md` 生成 + commit 已 push。不得把"服务器 case 跑绿"作为完成条件，也不得默认登录 VM（`root@192.168.206.128`）。
+1. **交付完成与 VM/服务器无关**：完成 = `preflight` pass + commit 已 push（两项；2026-12-04 ymzhu 去掉 REVIEW.md，不再生成）。不得把"服务器 case 跑绿"作为完成条件，也不得默认登录 VM（`root@192.168.206.128`）。
 2. **报告即证据**：任何关卡只认 `script/gates/reports/*.json`。散文结论、口头"我检查过了"一律不算。
-3. **REVIEW.md 是生成物**：手写视为不合规。
 
 ## 分级与关卡
 
@@ -25,16 +24,18 @@ description: >-
 | L0 | 文档/注释 | 签名 + CHANGES |
 | L1 | 非功能性 RTL | + iverilog + verilator lint |
 | L2 | 功能性 RTL | + `*_review.json`（critical==0 && high<=1，且新于最后 RTL 改动） |
-| L3 | 重定时/时序敏感 | + `*_trace.json`（Workflow C）；对拍 TB 不再要求（ymzhu 2026-12-04 撤销） |
+| L3 | 重定时/时序敏感 | + 同一份 `*_review.json` 里要有 `retiming_consumer_audit` 小节（消费者 × 拍差表，Workflow C 静态审计；不跑仿真，不出单独追踪报告） |
 
 级别由 agent 判定，用户可否决；级别写进提交信息。
+
+闸门每次改动只在提交前跑一次；推送后用 `git log --stat -1` 自检文件数，不重跑闸门。
 
 ## 用法
 
 ```bash
 # 交付检查（自动取 git 改动；--files 可显式指定）
 python script/gates/preflight.py --level L2
-python script/gates/preflight.py --level L3 --require-pushed
+python script/gates/preflight.py --level L3 --files <路径...>   # 只在提交前跑一次；推送后 git log --stat -1 自检
 
 # 回传 overlay
 python script/gates/overlay_check.py pre  --package HDL
@@ -76,7 +77,7 @@ python script/gates/overlay_check.py post --package SYNTHESIS --paths SYNTHESIS/
 
 ### 2026-11-24 新增（目录整理配套）
 
-- **目录自检并入闸门**：preflight 每次都会跑 `script/gates/pc.py check`（根目录白名单、GITHUB 根、内部分享/外部分享日期文件夹的 `NN.中文说明/` + readme.md），不合规记 `layout` FAIL；并顺手刷新 `script/README.md` 的索引（`layout-index`，只告警不判红）。规则见 `project-control` skill。
+- **目录自检并入闸门**：preflight 每次都会跑 `script/gates/pc.py check`（根目录白名单、GITHUB 根、内部分享/外部分享日期文件夹的 `NN.中文说明/` + readme.md），不合规记 `layout` FAIL；2026-12-04 ymzhu 起不再每次刷新 `script/README.md` 索引（需要时手动 `python script/gates/pc.py index --root .`）。规则见 `project-control` skill。
 - **搬家不算更新**：git 识别出的纯改名（R100，内容未变）不再逐个查签名和逐文件 CHANGES 覆盖，scope 行会单独报“另有 N 个为搬家/纯改名”。从未入过库、整批搬来的旧内容（以及此前就未入库的历史遗留）用 `--moves <清单>` 指定，清单每行一个路径前缀，豁免有据可查；清单放 `script/gates/`（`script/gates/reports/` 被忽略，放那里查不到）。
 - **中文路径修正**：枚举改动时加 `core.quotepath=false`。此前 `修改记录/`、`内部分享/` 这类中文路径会被 git 输出成八进制转义，脚本找不到文件就按“删除类改动”静默跳过——现在按真实名字检查。
-<!-- ymzhu 2026-12-04 11:24 -->
+<!-- ymzhu 2026-12-04 14:10 -->

@@ -15,7 +15,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
 | 「用 AgentTeams / 并行拆线 / 多站审计」 | `agent-teams-router` | 判断能否拆线 → 站点审计编排模板 |
 | 「派子代理 / 分发 subagent / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律五条 + 并发纪律 |
-| 「记录变更 / 更新 CHANGES / 生成 REVIEW / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 双签名例外 |
+| 「记录变更 / 更新 CHANGES / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 文件尾签名 |
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
 | **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故） |
 | 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
@@ -58,7 +58,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `daily-report` | 把当天对话/工作整理进 `E:\每日记录\` 的日报/周报/遗留问题体系 |
-| `workflow-maintainer` | 维护工作流偏好、变更日志（CHANGES.md）、服务器回传清单（REVIEW.md） |
+| `workflow-maintainer` | 维护工作流偏好、变更日志（CHANGES.md）、文件尾签名规则 |
 | `report-organizer` | 整理 Markdown 报告并按规则移入 `E:/report` |
 | `project-init` | 新开空目录时初始化整套 AGENTS.md 项目上下文体系（根级/.kimi/子模块 + README） |
 | `dated-plan-mode` | 计划模式 + 钩子自动同步计划文件到 `{workdir}/plan/MMDD_pN_{slug}.md` |
@@ -85,4 +85,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-02 16:58 -->
+<!-- ymzhu 2026-12-04 14:22 -->

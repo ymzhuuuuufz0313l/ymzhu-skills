@@ -1,6 +1,6 @@
 ---
 name: workflow-maintainer
-description: Maintain user workflow preferences, change logs, and server handoff checklists. Trigger when user says "记录工作流", "我习惯", "生成变更日志", "准备回传服务器", "检查变更", "更新 CHANGES", "生成 REVIEW", or asks to record/modify workflow rules. 也负责文件尾签名规则（含 CHANGES.md 双签名例外、生成产物可复现例外）。
+description: Maintain user workflow preferences, change logs, and the file-tail signature rule. Trigger when user says "记录工作流", "我习惯", "生成变更日志", "准备回传服务器", "检查变更", "更新 CHANGES", or asks to record/modify workflow rules. 也负责文件尾签名规则（含 CHANGES.md 只留文件尾签名、生成产物可复现两个例外）。
 ---
 
 # Workflow Maintainer Skill
@@ -10,7 +10,7 @@ description: Maintain user workflow preferences, change logs, and server handoff
 以下情况触发本 Skill：
 - 用户说："记录工作流"、"我习惯..."、"以后我..."、"我的工作方式是..."
 - 用户说："生成变更日志"、"更新 CHANGES"、"记录变更"
-- 用户说："准备回传服务器"、"生成回传清单"、"生成 REVIEW"、"检查变更"
+- 用户说："准备回传服务器"（走 `server-pack-overlay` / `hk1v11-delivery-gate` 流程，回传前更新 `server_sync_*.md`）。
 - 用户在修改文件后要求"记下来"、"记录一下"
 
 ## 核心原则
@@ -18,9 +18,8 @@ description: Maintain user workflow preferences, change logs, and server handoff
 1. **所有文件放在打开路径的一级目录下**，不分散到 `.kimi/` 等子目录。
 2. **AGENTS.md** 存放项目上下文 + 工作流偏好规则。
 3. **CHANGES.md** 存放累计变更日志。
-4. **REVIEW.md** 是临时文件，用于服务器回传前检查，可覆盖。
-5. **严格记录**：每次修改必须包含文件路径、修改类型、行号范围、修改摘要、修改原因。
-6. **文件尾签名（全局强制，适用于所有"代码相关"文件修改）**：见下方「全局文件签名规则」。
+4. **严格记录**：每次修改必须包含文件路径、修改类型、行号范围、修改摘要、修改原因。
+5. **文件尾签名（全局强制，适用于所有"代码相关"文件修改）**：见下方「全局文件签名规则」。
 
 ## 全局文件签名规则（ymzhu，2026-09-18 起，所有项目适用）
 
@@ -39,14 +38,13 @@ description: Maintain user workflow preferences, change logs, and server handoff
 - 纯二进制文件、生成产物（如 `latest/` 下的运行输出）不添加。
 - 该规则已同步写入各项目的 `AGENTS.md`「工作流偏好」章节；若某项目 AGENTS.md 缺失此条，以本规则为准并补录。
 
-### 例外一：`修改记录/CHANGES.md`（追加式日志，双签名）
+### 例外一：`修改记录/CHANGES.md`（追加式日志，只有文件尾签名）
 
-`CHANGES.md` 是**反序追加**的变更流水（新条目 prepend 到文件顶部），因此它同时具有两个签名位，这是唯一允许的双签名文件：
+`CHANGES.md` 是**反序追加**的变更流水（新条目 prepend 到文件顶部）。它只保留文件末尾一行签名，每次追加新条目时**替换**为最新时间；新条目正文里不写签名行（2026-12-04 ymzhu 简化，条目的时间以标题里的日期为准）：
 
-- **条目内签名**：每条变更条目自带一行 `<!-- ymzhu YYYY-MM-DD HH:MM -->`，写进该条目正文——它是"这条变更的时间戳"，历史条目的签名**永不改动**；
-- **文件尾签名**：文件末尾保留一行 `<!-- ymzhu YYYY-MM-DD HH:MM -->`，表示"文件最后一次被编辑"，每次追加新条目时**替换**为最新时间。
+- 历史条目里已有的旧签名行保持原样，不删不改。
 
-除 `CHANGES.md` 外，任何 `.md` / `.html` / 脚本都只允许**一个**尾签名。一次编辑后发现文件里出现两行尾签名（历史事故：签名正则锚定字符串末尾，而骨架签名位于 `</html>` 之前 → 每次生成都多一行），必须合并成最新一行。
+任何 `.md` / `.html` / 脚本（含 `CHANGES.md`）都只允许**一个**尾签名。一次编辑后发现文件里出现两行尾签名（历史事故：签名正则锚定字符串末尾，而骨架签名位于 `</html>` 之前 → 每次生成都多一行），必须合并成最新一行。
 
 ### 例外二：生成器产物（可复现优先）
 
@@ -77,7 +75,6 @@ description: Maintain user workflow preferences, change logs, and server handoff
 **示例规则**：
 - "我只在本地改代码，不跑仿真" → 写入：`- 本项目不在本地运行仿真，AI 修改代码后只做代码可靠性检查。`
 - "每次改完 RTL 必须更新 CHANGES.md" → 写入：`- 每次修改 RTL 文件后，必须立即更新 CHANGES.md。`
-- "回传服务器前要生成清单" → 写入：`- 用户要求"准备回传服务器"时，必须生成 REVIEW.md。`
 
 ### 场景 2：记录文件变更
 
@@ -113,55 +110,7 @@ description: Maintain user workflow preferences, change logs, and server handoff
 
 ### 场景 3：准备回传服务器
 
-当用户说"准备回传服务器"或"生成回传清单"时：
-
-1. 读取 `CHANGES.md` 和 `AGENTS.md`。
-2. 扫描当前目录下最近修改过的文件。
-3. 生成 `REVIEW.md`，包含：
-   - 变更文件汇总表
-   - 关联文件检查清单（AGENTS.md、case_list.txt、filelist 等）
-   - 肉眼 Review 建议
-   - 回传注意事项
-4. 向用户展示 `REVIEW.md` 内容。
-5. **用户确认后，用 dsh-ssh 插件执行回传**（不再手动上传）：
-   - 项目已配置 dsh-ssh 主机时（如 HK1V11 → alias=IC_EDA，服务器项目根 `/home/ICer/work/HK1V11/`，与本地项目同构）agent 直接执行；未配置则提醒用户先添加主机，再按本步执行。
-   - 推荐做法：本地 tar 打包变更目录（保留相对路径）→ `ssh_upload` 传单文件 → `ssh_exec` 在服务器解压 → `ls -la` / 抽查 `diff` 验证。
-   - 少量文件也可直接逐个 `ssh_upload`。
-   - **不直接覆盖服务器重要目录**：目标目录已有内容且有变化时先备份（带日期的 backup 目录），再覆盖。
-   - 回传后用 `ssh_exec`（`ls -lh`、`md5sum`）验证服务器侧状态并向用户汇报。
-
-**REVIEW.md 格式**：
-
-```markdown
-# 服务器回传前检查清单
-
-生成时间：2026-06-29 14:50
-
-## 变更文件汇总
-
-| 文件 | 修改类型 | 行号 | 摘要 |
-|-----|---------|------|------|
-| file1.v | 修改 | 45-67 | 修复 xxx 逻辑 |
-| file2.sv | 新增 | 1-120 | 新增 yyy 模块 |
-
-## 关联文件检查
-
-- [ ] `AGENTS.md` 已更新
-- [ ] `CHANGES.md` 已记录
-- [ ] `case_list.txt` / `filelist` 已同步（如适用）
-- [ ] `check_report.md` 已更新（如适用）
-- [ ] 修改记录 / changelist 已同步（如适用）
-
-## 肉眼 Review 建议
-
-1. file1.v 第 45-67 行修改了组合逻辑，请确认是否影响下游模块。
-2. file2.sv 是新增模块，请确认接口定义与上层实例化一致。
-
-## 回传注意事项
-
-- 不在本地跑仿真，回传后请在服务器上验证。
-- 建议先单独回传并跑一个相关 case，确认无问题后再批量回传。
-```
+回传按 `server-pack-overlay` / `hk1v11-delivery-gate` 的流程走：回传前更新 `修改记录/server_sync_*.md`，改动内容看 `修改记录/CHANGES.md` 最近条目。（2026-12-04 ymzhu 取消 REVIEW.md。）
 
 ### 场景 4：查看变更
 
@@ -169,7 +118,6 @@ description: Maintain user workflow preferences, change logs, and server handoff
 
 1. 读取 `CHANGES.md`。
 2. 总结最近的变更文件和关键修改点。
-3. 如果用户需要，生成或更新 `REVIEW.md`。
 
 ## 输出格式
 
@@ -183,7 +131,6 @@ description: Maintain user workflow preferences, change logs, and server handoff
 - 更新的文档：
   - `AGENTS.md`
   - `CHANGES.md`
-  - `REVIEW.md`（如适用）
 - 后续建议：...
 ```
 
@@ -192,8 +139,7 @@ description: Maintain user workflow preferences, change logs, and server handoff
 - **不要创建 `.kimi/` 子目录**，所有相关文件都放在当前工作目录根级。
 - 记录变更时，尽量精确到函数/模块/信号级别，方便肉眼 review。
 - 如果用户没有说明修改原因，可以标注"原因：未说明"并提醒用户补充。
-- `REVIEW.md` 是临时文件，每次生成会覆盖旧内容。
 - `CHANGES.md` 是累计日志，按日期追加，不删除历史记录。
 - **服务器操作一律走 dsh-ssh 插件**（ssh_exec / ssh_upload / ssh_download），本机文件与命令用本地工具；两类路径勿混，传输/覆盖前确认目标。
 
-<!-- ymzhu 2026-11-18 10:46 -->
+<!-- ymzhu 2026-12-04 14:22 -->

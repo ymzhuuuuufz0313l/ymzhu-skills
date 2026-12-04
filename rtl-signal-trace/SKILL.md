@@ -23,8 +23,7 @@ description: >-
 
 ## 闸门衔接（项目存在 `script/gates/` 时强制）
 
-- 追踪结论落盘 `script/gates/reports/<UTC时间戳>_trace.json`，至少含 `{"kind":"trace","status":"pass|fail","workflows":["A","B","C"],"findings":[...],"generated_at":"..."}`。
-- L3（重定时/打拍）变更**必须**跑 Workflow C（成对消费相对拍差审计），否则 `preflight --level L3` 判红。
+- L3（重定时/打拍）变更**必须**跑 Workflow C（成对消费相对拍差审计），结论写进本次评审 JSON（`script/gates/reports/<UTC时间戳>_review.json`）的 `retiming_consumer_audit` 小节（消费者 × 拍差表）；评审与追踪合并成这一份报告（2026-12-04 ymzhu）。该小节缺失时 `preflight --level L3` 判红。
 - 只输出对话文字、不落 JSON = 闸门视为未做。
 
 ## Workflow A：信号路径追踪（source → sink）
@@ -87,4 +86,4 @@ description: >-
 - **重定时类变更的 Workflow C 结论必须标注"基于静态文本分析、未跑仿真"**：对拍 TB 不再强制（2026-12-04 ymzhu 撤销）。历史背景：2026-09-29 G13 事故中增量静态审两轮全过、动态回归双 case 红——静态结论的这一局限仍然存在，需要动态佐证时由 ymzhu 当场提出。
 - 默认只分析当前版本源码；历史版本/归档目录除非用户指定否则不追。
 
-<!-- ymzhu 2026-12-04 11:24 -->
+<!-- ymzhu 2026-12-04 14:18 -->

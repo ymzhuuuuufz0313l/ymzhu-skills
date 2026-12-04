@@ -1,6 +1,6 @@
 ---
 name: version-archive
-description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块按版本迭代归档 RTL/env/文档的目录）建立独立的目录级维护规则：目录内 CHANGES.md 总览、README 版本速查表、归档结构规范。触发词："新建归档目录"、"多版本目录"、"version archive"、"像 cpuwr_history 这样的目录"、"目录内变更总览"、"目录级 CHANGES"。
+description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块按版本迭代归档 RTL/env/文档的目录）建立独立的目录级维护规则：目录内 CHANGES.md 速查表（一行一版本）、归档结构规范。触发词："新建归档目录"、"多版本目录"、"version archive"、"像 cpuwr_history 这样的目录"、"目录内变更总览"、"目录级 CHANGES"。
 ---
 
 # Version Archive Directory Skill
@@ -17,11 +17,11 @@ description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块
 ## 核心原则（三层文件体系）
 
 1. **目录级 CHANGES.md（本目录变更总览）**：在归档目录根下放一个 `CHANGES.md`，**按时间倒序累积记录本目录内全部版本的改动**（RTL + env + 文档）。这是"看到本目录所有改动"的唯一入口，不依赖外部汇总。
-2. **README.md（版本速查表）**：`当前版本表` + `历史版本表（基于版本 / 主要变更）` + `目录结构说明`，方便快速跳转。
-3. **不冲突规则（双轨记录）**：目录级 `CHANGES.md` 是**目录内独立记录**，与项目根级 `修改记录/CHANGES.md`（或主规则 workflow-maintainer 的 CHANGES）**并行维护、互不替代**：
-   - 根级 CHANGES 继续按 AGENTS.md 第 3.1 条汇总**整个项目**的变更，不能因为有了目录级 CHANGES 而省略。
+2. **README.md（目录说明）**：只写目录结构与查看方法；版本信息以目录内 `CHANGES.md` 速查表为准（2026-12-04 ymzhu 简化：版本只在速查表一处维护）。
+3. **不冲突规则（双轨记录）**：目录级 `CHANGES.md` 记**全部细节**（速查表一行一版本）；根级 `修改记录/CHANGES.md` 对该版本只留**一行指针**（日期、目录、版本号、一句话）。两者并存，细节只写在目录级（2026-12-04 ymzhu 简化）。
+   - 根级 CHANGES 对该版本写一行指针，不能因为有了目录级 CHANGES 而完全不记。
    - 目录级 CHANGES 只覆盖该归档目录内的文件。
-   - 每次变更：目录级 CHANGES 记一条（概要+指针），根级 CHANGES 也要记（外部汇总保留）。
+   - 每次变更：目录级速查表加一行（版本 / 日期 / 基于版本 / 核心变更，L 级与检查结论也写在这一行），根级加一行指针；详情段可选。
 
 ## 工作流
 
@@ -36,10 +36,10 @@ description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块
 
 ### 场景 2：版本迭代时维护目录内 CHANGES.md
 
-每个新版本发布时，除按原规则归档 RTL/env/changelist 外，必须更新目录内 `CHANGES.md`：
+每个新版本发布时，除按原规则归档 RTL/env/changelist 外，必须更新目录内 `CHANGES.md` 的**速查表**（一行一版本，全部信息在这一行）：
 
 1. 读取目录根下 `CHANGES.md`（不存在则创建）。
-2. 在**文件顶部**追加新版本记录，格式：
+2. 在速查表顶部（表头下方）加一行：`| 版本 | 日期 | 基于版本 | 核心变更（含 L 级与检查结论） |`。只有需要长篇细节时才在“分版本变更详情”顶部追加一段（格式如下，可选）：
 
 ```markdown
 ## YYYYMMDDvN（YYYY-MM-DD）
@@ -54,32 +54,16 @@ description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块
 3. 同步更新 `README.md` 的当前版本表与历史版本表。
 4. 若同时改了外部（`HDL/`、`DV_TCON_C/`），根级 `修改记录/CHANGES.md` 也要记录（双轨）。
 
-### 场景 2.5：版本发布前必须执行的"验收三关"
+### 场景 2.5：版本发布前的验收（2026-12-04 简化）
 
-新版本归档到 `LC_CPUWR_history/` 根目录、对外发布（回传服务器 / 推送 GitHub / 交付）**之前**，必须依次完成三关检查，任一关不过则打回修改、复检通过后才允许归档：
+新版本归档到 `LC_CPUWR_history/` 根目录、对外发布（回传服务器 / 推送 GitHub / 交付）**之前**，跑一次 `python script/gates/preflight.py --level <该版本 L 级>` 并 `verdict=pass` 即可：iverilog、verilator、评审报告都由闸门统一检查。检查结论写进速查表那一行。
 
-1. **第一关：语法检查（iverilog）**
-   - 对三件套（`LC_CPUWR` / `LC_REG_MAPPING` / `LINK_LOGIC` 及改动到的 RTL）执行 `iverilog -g2005-sv -DFF_DLY=0` 语法检查。
-   - 仅允许缺失标准单元 / 子模块（`CLKINVX4AL9`、`CLKGEN` 等）的预期错误；出现语法错误必须修复。
-
-2. **第二关：RTL 对抗评审（`rtl-code-review` skill）**
-   - 对新版本 vs 上一版本的 diff（或指定文件）执行分维度对抗评审。
-   - 重点维度：多驱动/重复 assign、接口一致性（端口/位宽是否同步上层实例化与 file_list）、门控与 `ifdef` 一致、注释与实现同步。
-   - 门禁：`critical == 0 && high <= 1`，不通过则先修复再复评。
-
-3. **第三关：信号链路追踪（`rtl-signal-trace` skill）**
-   - 对新增/变更的输出信号逐条做 source → sink 跨模块追踪，确认：
-     - 端口连接真实连通（无 `ifdef` 未定义分支把连接关掉、无漏接）。
-     - 悬空/空接信号与注释声明一致（如 0716v1 `FSEL` 明确标注 unused）。
-     - 跨时钟域路径有同步处理。
-   - 输出追踪表（模块 / 信号 / 位置 / 时钟域）。
-
-**验收记录**：三关结果写入该版本的 `*_changelist.md` 的"静态检查 / 验证状态"章节（`iverilog 通过`、`rtl-code-review pass: true/false`、`signal-trace 结论`）。不涉及 RTL 变更的纯文档/env 版本头升版可跳过第二、三关，但第一关（如 RTL 有改动）必须执行。
+**`*_changelist.md`**：寄存器位、地址、默认值、复位域发生变化时才建 `markdownfile/<版本>/*_changelist.md`（并登记 changelist xlsx）；纯逻辑改动只记速查表行。
 
 ### 场景 3：查看目录内所有改动
 
 1. 直接读目录根下 `CHANGES.md`（全部版本按时间倒序）。
-2. 需要版本速查表 → 读 `README.md`。
+2. 需要版本速查表 → 读目录内 `CHANGES.md` 的速查表。
 3. 需要逐条 diff → 按 CHANGES.md 中的"详细"指针打开 `markdownfile/<版本>/`。
 
 ## CHANGES.md 模板
@@ -127,10 +111,10 @@ description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块
 
 ## 注意事项
 
-- **禁止**：有了目录级 CHANGES 后就不更新根级 `修改记录/CHANGES.md`——两者必须并存。
+- **禁止**：有了目录级 CHANGES 后根级 `修改记录/CHANGES.md` 连一行指针都不留——两者必须并存（根级指针、目录级细节）。
 - **禁止**：把目录级 CHANGES 放在归档目录的 `markdownfile/<版本>/` 子目录里，它必须在归档目录**根级**。
 - 版本号命名遵循项目约定（如 `LC_CPUWR_20260716_v1_decimal.v`）；env 文件不改名只升版本头。
-- 与 `workflow-maintainer` 的关系：本 Skill 负责"目录内记录"；`workflow-maintainer` 负责"项目根级记录与回传清单"，调用时可同时触发两者。
+- 与 `workflow-maintainer` 的关系：本 Skill 负责"目录内记录"；`workflow-maintainer` 负责"项目根级记录与签名规则"，调用时可同时触发两者。
 
 ## 与交付闸门的衔接（2026-11-16 起）
 
@@ -138,4 +122,4 @@ description: 为"多版本归档目录"（类似 LC_CPUWR_history，同一模块
 - **登记代际探针**：版本带"代际标志"（某符号应消失/应出现/应达 N 次）时，同步在项目 `script/gates/probes.json` 追加一条，并在 `CHANGES.md` 该条末尾注明探针 pattern 与期望值；否则回传后无法机器确认覆盖成功。
 - **版本可交付判定**：该版本的 `preflight --level <该版本L级>` 报告存在且 `verdict=pass`，才算"该版本完成"。`CHANGES.md` 里写"已完成"但无报告 = 不算。
 
-<!-- ymzhu 2026-11-18 14:32 -->
+<!-- ymzhu 2026-12-04 14:18 -->

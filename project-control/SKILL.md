@@ -49,7 +49,7 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 | 分享 | `GITHUB/` `内部分享/` `外部分享/` | §5 |
 | 工具与记录 | 配置里的 tools（script、修改记录、docs、plan 等） | §5 |
 | 特例 | 配置里的 exceptions | 保持原状 |
-| 根文件 | AGENTS.md、README.md、REVIEW.md | REVIEW.md 只由 preflight 生成 |
+| 根文件 | AGENTS.md、README.md、REVIEW.md（历史遗留，2026-12-04 起不再生成） | — |
 | 隐藏项 | 配置里的 hidden | .git、.gitignore、.gitattributes，以及工具自管目录 |
 
 | 产物 | 落位 |
@@ -115,4 +115,4 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 - project-init：生成 AGENTS.md 等上下文文档。新工程的顺序是先 project-control init 建目录，再 project-init 写文档
 - version-archive、local-simulation、dated-plan-mode：各自管理特例目录、仿真目录、计划目录
 
-<!-- ymzhu 2026-12-03 14:14 -->
+<!-- ymzhu 2026-12-04 14:22 -->
