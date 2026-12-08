@@ -16,7 +16,7 @@
 
 ### 顶部导航（两行 + 混合下拉 + 抽屉）
 
-- **两行结构**：行 1 = 主流程平铺链接 + 搜索（右，`margin-left:auto`）；行 2 = 下拉组（实战复盘 ▾ / 学习路径 ▾）+ GitHub（右）。`flex-direction: column`，行 2 与行 1 同字号同色（不做次级灰小字——实测显乱）。
+- **两行结构**：行 1 = 主流程平铺链接 + 搜索（右，`margin-left:auto`）；行 2 = 下拉组（实战复盘 ▾ / 学习路径 ▾）。**导航不放 GitHub 入口**（2026-12-08 ymzhu 口径：只有本地站点，页面不出现 GitHub 标志；`site.js` 不再注入、`.nav-gh` 已删）；行 2 没有下拉组时整行不占位（`.nav-row:empty { display: none; }`）。`flex-direction: column`，行 2 与行 1 同字号同色（不做次级灰小字——实测显乱）。
 - **混合下拉**（比纯 hover 好，触屏可用的主流做法）：CSS `:hover/:focus-within` 即开 + **caret ▾ 单独 click 置顶**（`.open` 类钉住）；label 点击仍导航；Esc/点外关闭；`aria-expanded`。
 - **移动端（≤768px）**：hamburger 三线钮（边框 `--muted`）→ 全导航抽屉（absolute 于 sticky navbar 下、`body.nav-open` 切换）；抽屉内下拉组静态展开；**与 TOC 抽屉互斥**；点链接/点外自动收。
 - TOC 侧栏：sticky + IntersectionObserver scrollspy 高亮 + **当前项自动滚入**（用户手滚目录后 4s 内让路：程序滚动打 `__progMark` 标记区分）；移动端右下角"☰ 本页目录" FAB 唤出浮层。
@@ -68,4 +68,4 @@ plt.rcParams.update({'text.color':INK,'figure.facecolor':PAPER,'axes.facecolor':
 - tag 语义变体：`.tag-warn/.tag-bad/.tag-info/.tag-muted`（中性标签不占用琥珀强调色）。
 - 学习路径/入口页：8 步 `card-mini` 网格（STEP N + 标题 + 一句话），锚点跳详情。
 
-<!-- ymzhu 2026-11-18 14:30 -->
+<!-- ymzhu 2026-12-08 16:36 -->
