@@ -76,7 +76,8 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 | 项目文件夹 `<小写_下划线>/` | 不限类型 | 必须有 README.md；生成物（.vvp、.pyc、大网表、日志）按 .gitignore 不入库 |
 
 - `NN` 两位补零（01、02、…、10），`中文说明` 用中文写清这是什么内容的报告，如 `01.DC再优化体检`。
-- readme.md 第一行写结论，然后是背景、方法、证据路径。
+- readme.md 第一行写结论，然后是背景、方法、证据路径。多路并行汇编的条目（subagent 各写独立 md）readme 必含项见 `subagent-dispatch`「并行调研 / 实现的 md 交付模式」。
+- **条目内可有多份独立 md**（每路 `NN_主题.md` 一份）；**readme.md 只由 captain（主 agent）写**，子代理只写自己的 md。最终提案的 RTL 作为副本放本条目目录内、不直接改正式 HDL，readme 写明"未进 HDL、待拍板"。
 - 迁入的项目在 README 顶部加一行"本目录原位于 `<旧路径>`，<日期> 迁入"。
 
 **外部分享**：README.md 是台账（日期 / 主题 / 收件人 / 对应的内部分享链接）；下面是 `YYYYMMDD/NN.中文说明/`，**每个条目必有 `readme.md`**（介绍这个条目是什么）。**readme 不是唯一内容**（2026-12-03 ymzhu 拍板）：条目内可以有多份 md（专题、清单、分析各一份），也可以放与 md 配套的代码（`.v` 改后快照、`.py` 生成器）、图片、数据文件（`.xlsx` / `.csv`）——**只要 readme 说清每个文件是什么、为什么在这**。判据只有三条：条目名 `NN.中文说明` 合规、必有 `readme.md`、readme 里有配套文件的说明。不要求"全是 md"。 **配套代码一律英文注释**（2026-12-03 ymzhu：分享目录的代码同事直接看，`//`/`#`/`/* */` 内不写中文；md 保持现有中文形式不变）。
@@ -105,7 +106,7 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 
 每个工程一份档案，写它的回传目录名、特例目录、内部分享里已有的项目、站点仓库、隐藏目录：
 
-- HK1V11：[`references/hk1v11-profile.md`](references/hk1v11-profile.md)
+- HK1V11：工程档案以工程内 `script/gates/repo_layout.json`（回传目录/特例/隐藏项）与 `AGENTS.md` §2 为准；迁移样例见 [`references/hk1v11-migration-20261124.md`](references/hk1v11-migration-20261124.md)。（原计划另立的 profile 文件从未入库，2026-12-18 修掉断链）
 
 ## 8. 相关 skill
 
@@ -115,4 +116,4 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 - project-init：生成 AGENTS.md 等上下文文档。新工程的顺序是先 project-control init 建目录，再 project-init 写文档
 - version-archive、local-simulation、dated-plan-mode：各自管理特例目录、仿真目录、计划目录
 
-<!-- ymzhu 2026-12-04 14:22 -->
+<!-- ymzhu 2026-12-18 16:47 -->

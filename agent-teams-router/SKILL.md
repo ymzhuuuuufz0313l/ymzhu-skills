@@ -34,7 +34,7 @@ DSH 已安装 dsh-agent-teams 插件（desktop profile）：当前会话作为�
 2. **清单**：`images/*.svg`、`anim/*.svg`、PNG、`*.html`、`search-index.*` 的**计数**（让成员先报数，防"扫了 0 个也 PASS"）。
 3. **维度**：直接引用 `blueprint-ui-style/references/site-audit.md` 的 A0–A9，不重写判据。
 4. **上下文纪律**：切片读 ≤200 行 / 聚合用脚本 / 命令输出 ≤200 行 / 不读大 PNG（见 `subagent-dispatch`）。
-5. **交付物**：报告写到 `修改记录/<task>/<site>.md`（每站一个文件，写者互不重叠），最后回一条 ≤30 行摘要。
+5. **交付物**：每站把完整结论写成自己的独立 md，落 `内部分享/YYYYMMDD/NN.中文说明/`（每站一个文件，写者互不重叠）；`readme.md` 只由 captain 写并做跨站汇总；成员回报 ≤3~5 行 + 自己的 md 路径（见 `subagent-dispatch`「并行调研 / 实现的 md 交付模式」）。
 
 **必须的收尾动作**（不加这两条，团队会给你一份"看起来很全"但没法验收的汇总）：
 
@@ -78,4 +78,4 @@ DSH 已安装 dsh-agent-teams 插件（desktop profile）：当前会话作为�
 - 仅需一次并行扇出、不需要团队管理界面 → 用内置 subagent / workflow 即可
 - agent-teams 的增量价值：任务 DAG 可视化、成员持久化可唤醒追问、依赖调度与恢复
 
-<!-- ymzhu 2026-11-18 10:46 -->
+<!-- ymzhu 2026-12-18 16:47 -->

@@ -15,6 +15,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
 | 「用 AgentTeams / 并行拆线 / 多站审计」 | `agent-teams-router` | 判断能否拆线 → 站点审计编排模板 |
 | 「派子代理 / 分发 subagent / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律五条 + 并发纪律 |
+| 「多路并行调研 / 分头调查后出方案 / 每路把结论写成独立 md」 | `subagent-dispatch` | 读 §并行调研 / 实现的 md 交付模式：各线写各自独立 md，关闭消息 ≤3~5 行 + 路径，captain 只写 readme |
 | 「记录变更 / 更新 CHANGES / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 文件尾签名 |
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
 | **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故） |
@@ -69,7 +70,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `agent-teams-router` | 判断任务是否适合启用 Agent Teams 多智能体模式，给激活方式与成本控制 |
-| `subagent-dispatch` | 派发 subagent 前的模型选择与确认协议（多模型分工：QWEN/GLM 等） |
+| `subagent-dispatch` | 派发 subagent 前的模型选择与确认协议（多模型分工：QWEN/GLM 等）；含上下文纪律、并发纪律、并行调研/实现的 md 交付模式（2026-12-18） |
 
 ### 可视化 / UI
 
@@ -85,4 +86,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-04 14:22 -->
+<!-- ymzhu 2026-12-18 16:47 -->
