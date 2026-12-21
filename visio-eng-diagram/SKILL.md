@@ -73,16 +73,16 @@ description: 工程交付图默认模板（2026-12-21 ymzhu 拍板）——时�
 
 **作图阶段不碰站点**：用户只说"作图 / 改图 / 换个数据 / 出个预览" → 只出内部分享条目，**不写站点任何文件、不归档、不碰 `?v=` 与索引**。只有用户明确批准"上站 / 更新网站"才进入上站流程。
 
-**新模板产出的图获批准上网站时**（例如 `team-share-public/hk1v11-lc-cpuwr-history` 或其他站点）：站点可能是**旧布局**，也可能是 **v4 三目录布局**，以该站现状/审计为准；**新图入站位置由站点线决定**。必须按 `blueprint-ui-style` §图版生命周期与归档标准 + 该站自身 `images/` 约定执行；**由站点线（独立 subagent，按站点审计方案）实施**，作图线不把 vsdx/png/xlsx 随手拷进站点。
+**新模板产出的图获批准上网站时**（例如 `team-share-public/hk1v11-lc-cpuwr-history` 或其他站点）：站点可能处于**旧布局**、**v4 三目录布局**或**迁移中**；`images/svg/`、`images/anim/`、`images/png/` 等目录是否存在，一律**以现场 `ls`/审计为准**；**新图入站位置由站点线决定**。必须按 `blueprint-ui-style` §图版生命周期与归档标准 + 该站自身 `images/` 约定执行；**由站点线（独立 subagent，按站点审计方案）实施**，作图线不把 vsdx/png/xlsx 随手拷进站点。
 
-- **先核对该站现行布局**：例如 `team-share-public/hk1v11-lc-cpuwr-history` 目前是**旧布局**——静态 SVG 在 `images/` 顶层、动画在 `images/anim/`，另有 `images/archive/`、`images/tools/`、`images/data/`、`_siteio.py`，**没有 `images/svg/`、`images/png/`，站内也从未有 PNG 落位**。**v4 新站**才是三目录布局（`images/svg/`、`images/anim/`、`images/png/` 为当前生效版全集）。blueprint 规则 10 两布局皆认：**不要给旧站新建不存在的目录，不要误以为必须凑三目录**。Visio 图能否以 PNG-only 主图入站、放哪个目录（含是否允许新增 `images/png/`），由站点线先核对该站现行布局 + `blueprint-ui-style` 规则 1/3/10 + 审计结论拍板，本 skill 不预设路径。
-- **当前版**放站点线指定的站内当前目录（按该站现行布局；不预设 `images/png/<name>.png` 之类落位）。v4 新站 `images/` 顶层不放任何图；旧布局站保持既有顶层结构，不因本图改造布局。
+- **先核对该站现行布局（现场 `ls` / 审计为准，不要背示例）**：站点可能仍是旧布局（例如静态 SVG 在 `images/` 顶层、动画在 `images/anim/`，另有 `images/archive/`、`images/tools/`、`images/data/`、`_siteio.py`），也可能已是 v4 三目录布局（`images/svg/`、`images/anim/`、`images/png/` 为当前生效版全集），或正处于两者之间的迁移中；`images/svg/`、`images/anim/`、`images/png/` 等目录是否存在、`images/png/` 是否已有落图，**一律以现场 `ls`/审计为准**，本 skill 不硬编码任何站点的当前状态。blueprint 规则 10 两布局皆认：**不要给站点新建未经确认的目录，不要误以为必须凑三目录，也不得擅自迁移旧布局**。Visio 图能否以 PNG-only 主图入站、放哪个目录（含是否使用或新增 `images/png/`），由站点线按现场布局 + `blueprint-ui-style` 规则 1/3/10 + 审计结论拍板，本 skill 不预设落位。
+- **当前版**放站点线指定的站内当前目录（以现场布局为准；不预设 `images/png/<name>.png` 之类落位）。v4 新站 `images/` 顶层不放任何图；旧布局站保持既有顶层结构，不因本图改造布局（是否迁移由站点线另行决定）。
 - **被替换的旧版整套快照**进该站 `images/archive/<旧版内容日YYYYMMDD>/`：日期用**被替换旧版自己的内容日**，不是归档动作日；同名快照加指纹后缀，不覆盖；**任何图永不删除**，归档只增不改不删；孤儿件进 `archive/<清理日>/orphan/`。
-- **生成器与输入归站内 `tools/`、`data/`**（旧站为既有 `images/tools/`、`images/data/`；v4 按站点约定，如 `images/tools/`），源→生成器→图→页面单向；生成器内嵌指纹、默认幂等。
+- **生成器与输入归站内 `tools/`、`data/`**（站点既有目录以现场为准，如 `images/tools/`、`images/data/`；v4 按站点约定），源→生成器→图→页面单向；生成器内嵌指纹、默认幂等。
 - **单一写入出口 + DRIFT**：站点所有落盘统一走 `_siteio.py` 式工具（blueprint 规则 7，模板见 `blueprint-ui-style/references/figure-pipeline.md` §3）；生成器检测到漂移（DRIFT 态）**拒写**，仅显式 `--allow-drift` 越权覆盖并留痕（blueprint 规则 8）。
 - **换版同步**：bump 引用处 `?v=` 版本参数，同步更新索引与搜索（如 `generate_search_index`）。
 - **跑站点校验门**：以该站实际门为准（如 `check_article`、`check_anim_pairs`、`check_fx_clip`、站点自检脚本），exit 0 才可提交。
 - **独立审查**：站点改动须独立审查（审查者 ≠ 制作者），verdict=PASS 才算完成；审查协议见 `blueprint-ui-style/references/site-audit.md`（A0–A9，站点审查唯一判据源）+ `blueprint-ui-style` §验证门 1–8；上站顺序（两个停点）见 `blueprint-ui-style/references/figure-pipeline.md` §6.2。
 - 冲突口径：归档/站点流程细节以 `blueprint-ui-style` 及站点约定为准；Visio 模板如何出图、如何自检以本 skill 为准；PNG 通用可读性底线参考 `pil-table-render`，但倍率按本 skill 的 2x 同源直出，不适用 `G.S=4`。
 
-<!-- ymzhu 2026-12-21 18:03 -->
+<!-- ymzhu 2026-12-21 18:16 -->

@@ -46,11 +46,11 @@
 ## F. 上站（仅用户明确批准后；由站点线实施）
 
 - [ ] F1 有用户明确批准上站的指令；作图阶段未写站点、未归档、未动 `?v=`/索引。
-- [ ] F2 先核对该站现行布局（旧布局如 `hk1v11-lc-cpuwr-history`：静态 SVG 在 `images/` 顶层、无 `images/svg/`、无 `images/png/`；v4 新站才是三目录）；新图入站位置由站点线按该站布局 + `blueprint-ui-style` 规则 1/3/10 + 审计结论决定，不擅自给旧站新建目录；v4 新站 `images/` 顶层无散图。
+- [ ] F2 先现场 `ls`/审计核对该站现行布局（可能处于旧布局、v4 三目录布局或迁移中；`images/svg/`、`images/anim/`、`images/png/` 等是否存在以现场为准，不照抄示例或旧结论）；新图入站位置由站点线按现场布局 + `blueprint-ui-style` 规则 1/3/10 + 审计结论决定，不预设落位、不擅自新建目录或迁移；v4 新站 `images/` 顶层无散图。
 - [ ] F3 旧版整套快照进该站 `images/archive/<旧版内容日YYYYMMDD>/`，日期是旧版内容日；同名加指纹不覆盖；无删除。
-- [ ] F4 生成器/输入归站内 `tools/`、`data/`（旧站为既有 `images/tools/`、`images/data/`；v4 按站点约定）；单向分层；站点落盘统一走 `_siteio.py` 单一写入出口；DRIFT 态拒写、仅 `--allow-drift` 越权并留痕。
+- [ ] F4 生成器/输入归站内 `tools/`、`data/`（站点既有目录以现场为准，如 `images/tools/`、`images/data/`；v4 按站点约定）；单向分层；站点落盘统一走 `_siteio.py` 单一写入出口；DRIFT 态拒写、仅 `--allow-drift` 越权并留痕。
 - [ ] F5 已 bump `?v=`，索引与搜索已同步。
 - [ ] F6 站点校验门全过（exit 0），有输出证据。
 - [ ] F7 独立审查（审查者 ≠ 制作者）verdict=PASS，报告落盘；审查协议按 `blueprint-ui-style/references/site-audit.md`（A0–A9）+ `blueprint-ui-style` §验证门 1–8。
 
-<!-- ymzhu 2026-12-21 18:03 -->
+<!-- ymzhu 2026-12-21 18:16 -->
