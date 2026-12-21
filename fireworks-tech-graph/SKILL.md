@@ -12,6 +12,8 @@ description: >-
 
 # Fireworks Tech Graph
 
+> **定位（2026-12-21 起，ymzhu 拍板）**：时序图、模块结构图（模块框图/复位域图）、工程流程图等**工程交付图默认改用 `visio-eng-diagram`**（Visio 原生可编辑 `.vsdx` + Pillow 2x 同源预览 PNG 的新模板，2026-12-18 NG Unlock 09/08 同款；时序图与流程图已验证，系统架构图尚未在该模板验证）。本 skill 作为**备选**保留：仍在**系统架构图**、要 **SVG / 网页内嵌 / 动画**、或**不要 Visio** 的场景优先选用。站点内嵌/动效 SVG 与页面仍归 `blueprint-ui-style`。以下原文保留不动。
+
 Generate production-quality SVG technical diagrams exported as PNG via `cairosvg` (recommended), `rsvg-convert`, or `puppeteer`.
 
 ## Runtime Compatibility
@@ -493,4 +495,4 @@ These patterns appear frequently — internalize them:
 **Multi-Agent**: Orchestrator → [SubAgent A / SubAgent B / SubAgent C] → Aggregator → Output
 **Tool Call Flow**: LLM → Tool Selector → Tool Execution → Result Parser → LLM (loop)
 
-<!-- ymzhu 2026-11-02 19:25 -->
+<!-- ymzhu 2026-12-21 17:43 -->

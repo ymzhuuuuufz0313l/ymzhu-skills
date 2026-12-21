@@ -19,6 +19,8 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「记录变更 / 更新 CHANGES / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 文件尾签名 |
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
 | **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故） |
+| **「画时序图 / 逻辑时序图 / 模块结构图 / 模块框图 / 复位域图 / 工程流程图 / 设计思路图解 / Visio 可编辑工程图（vsdx）/ xlsx 图文册」** | `visio-eng-diagram`（**工程交付图默认模板**；PNG 预览同时守 `pil-table-render` 通用底线） | 读 §定位与路由 + §标准流程：`assets/` 核心库与骨架复制到条目 `gen/`、seed 放条目 `assets/`，改 build 脚本 → 跑 vsdx+png（+xlsx）→ `verify.py` ALL PASS → `read_image` 目检中文无豆腐块/无重叠越界；上站另按 §上站规则 |
+| 「系统架构图 / 要 SVG 或网页内嵌或动画的图 / 不要 Visio」 | `fireworks-tech-graph`（**备选**） | 时序图/模块结构图等工程交付图默认改走 `visio-eng-diagram`；新模板尚未验证系统架构图；站点内嵌/动效 SVG 仍归 `blueprint-ui-style` |
 | 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
 
 > 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。
@@ -32,7 +34,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 - 新增 skill 时：独立目录 + `SKILL.md`，职责尽量合并进已有 skill，避免拆太碎；**新增后必须回填上面「任务路由表」**（否则以后的任务找不到入口）。
 - **改动任何 skill 后必跑 `python check_skills.py`（exit 0 才算可提交）**：校验 frontmatter/尾签名唯一/全 LF/路由表↔目录双向一致/references 指针有效；`--negatest` 自证有牙。
 
-## Skill 一览（26 个）
+## Skill 一览（29 个）
 
 ### 芯片设计 / RTL
 
@@ -78,7 +80,8 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 |---|---|
 | `blueprint-ui-style` | 用户首选的蓝图工程风（blueprint engineering aesthetic）：网站、HTML 报告、页面美化统一画风 |
 > 审计协议 A0–A9 已并入 `blueprint-ui-style/references/site-audit.md`（2026-11-18 Q4=B 拍板，原独立 skill 撤销）。
-| `fireworks-tech-graph` | 技术图（架构/数据流/时序/状态机/ER/拓扑/时间线）生成并导出 SVG+PNG |
+| `visio-eng-diagram` | **工程交付图默认模板（2026-12-21 起）**：时序图 / 模块结构图 / 模块框图 / 复位域图 / 工程流程图 → Visio 原生可编辑 `.vsdx` + Pillow 2x 同源 PNG 预览，可配 xlsx 图文册；核心库 `ngstyle.py`/`drawing.py`/种子/骨架自包含在 `assets/`；上站仍按 `blueprint-ui-style` 图版生命周期 |
+| `fireworks-tech-graph` | 技术图（架构/数据流/时序/状态机/ER/拓扑/时间线）生成并导出 SVG+PNG；**2026-12-21 起降为备选**——系统架构图、要 SVG/网页内嵌/动画、不要 Visio 时优先；时序图/模块结构图默认改走 `visio-eng-diagram` |
 | `project-control` | 工程目录骨架与落位规则：根目录白名单、回传五目录、内部分享/外部分享/GITHUB 命名、script 与 docs 维护、自检脚本；内部分享条目允许 Excel/Visio/EMF/PNG 图表交付物（readme 写清源/预览/重跑） |
 
 ### 工具 / 杂项
@@ -86,4 +89,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-18 17:31 -->
+<!-- ymzhu 2026-12-21 17:43 -->
