@@ -5,7 +5,7 @@ description: PIL（Pillow）表格图 / 对比图渲染规范，含两套规范�
 
 # PIL 表格图渲染规范
 
-> **入口指针（2026-12-21，经独立评审 R1 修订）**：时序图 / 模块结构图等 Visio 工程图模板（`.vsdx` + PNG 预览）按 `visio-eng-diagram` 做：它的 PNG 是 Pillow 从同一 Visio 坐标 **2x 同源直出**，这是模板认可口径，**不适用本 skill 的 `G.S=4` /「像素=逻辑×4」**；`G.S=4` 只约束 `_gen_be_review_images` 的表格 / 条形 / 环形图渲染器。本 skill 对 Visio 模板只作通用可读性底线（中文微软雅黑/英文 Arial、1:1 目检字形、禁 rsvg 直出重渲染）仍然适用；表格图 / 条形图 / 环形图仍按本文。
+> **入口指针（2026-12-21，经独立评审 R1 修订；同日收窄口径）**：时序图 / 流程图默认用的 Visio 工程图模板 `visio-eng-diagram`（`.vsdx` + PNG 预览）：它的 PNG 是 Pillow 从同一 Visio 坐标 **2x 同源直出**，这是模板认可口径，**不适用本 skill 的 `G.S=4` /「像素=逻辑×4」**；`G.S=4` 只约束 `_gen_be_review_images` 的表格 / 条形 / 环形图渲染器。本 skill 对 Visio 模板只作通用可读性底线（中文微软雅黑/英文 Arial、1:1 目检字形、禁 rsvg 直出重渲染）仍然适用；表格图 / 条形图 / 环形图仍按本文。架构图不归该 Visio 模板，默认走 `fireworks-tech-graph`。
 >
 > 本文件含**两套互不混用**的表格图规范：做 PowerPro / teal 表头表格图看「一、」，做 STA csv 表格图（2M23 to-signoff 风格）或 matplotlib 组成图/对比图看「二、」。两套规范冲突时（如逐字符 `draw_mixed` 混排、数值精度），**按所做的图属于哪一类选对应小节**，不要跨节混用规则。
 
@@ -153,4 +153,4 @@ plt.rcParams['axes.unicode_minus'] = False
 - 中文标签用 `\n` 控制宽度
 - 需要安装 matplotlib：`pip install matplotlib`
 - 环形图口径不变式（Σ片==中心、分母==中心、残差片显式登记、负残差 SystemExit）**规则本体见 `blueprint-ui-style/references/figure-pipeline.md` §4**，此处不重复；2M23 独立交付图同样适用该不变式。
-<!-- ymzhu 2026-12-21 18:04 -->
+<!-- ymzhu 2026-12-21 18:39 -->
