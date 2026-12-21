@@ -72,7 +72,7 @@ When the user asks to record today's work into the daily record system (e.g., "�
   - 今日完成 per-module table: `| 类型 | 事项 | 结果/状态 |`
   - 下一步待做 table: `| 模块 | 事项 | 优先级 |`
   - 发现问题 table: `| 模块 | 问题 | 影响 | 状态 |` or `| 区域 | 字节数 | 错误数 | 正确数 | 说明 |`
-- **必要时应画图解释**：如果当天工作涉及架构关系、数据流向、状态机、调试链路或流程步骤，优先使用 `fireworks-tech-graph` skill 生成 SVG+PNG 图表，插入日报的 📐 图解说明部分。一图胜千言，可降低文字密度并避免歧义。
+- **必要时应画图解释**：如果当天工作涉及架构关系、数据流向、状态机、调试链路或流程步骤，优先使用 `fireworks-tech-graph` skill 生成 SVG+PNG 图表，插入日报的 📐 图解说明部分（架构图、数据流图、状态机等默认 fireworks；流程图/时序图若要可编辑 Visio `.vsdx` 交付默认 `visio-eng-diagram`，仅作日报内嵌 SVG/PNG 插图时 fireworks 仍可）。一图胜千言，可降低文字密度并避免歧义。
 - Messy format equals unqualified record.
 
 ## Content scope rule (user preference)
@@ -263,7 +263,7 @@ assign signal = a & b;
 
 - **常规工作日**（无复杂问题）：使用默认 0713 轻量模板。
 - **Debug/验证/问题闭环日**：使用 0717 标杆模板，完整记录结论、过程、证据。
-- **需要画图解释的复杂任务**：在 0717 标杆模板中加入 📐 图解说明，调用 `fireworks-tech-graph` skill 生成架构图/数据流图/流程图/状态机等 SVG+PNG 图表。
+- **需要画图解释的复杂任务**：在 0717 标杆模板中加入 📐 图解说明，调用 `fireworks-tech-graph` skill 生成架构图/数据流图/流程图/状态机等 SVG+PNG 图表（架构图等默认 fireworks；要可编辑 Visio 交付的流程图/时序图默认 `visio-eng-diagram`，仅作日报内嵌插图时 fireworks 仍可）。
 - 如果用户没有特殊要求，根据当天工作复杂度自动选择：复杂度低 → 0713；复杂度高 → 0717；需要可视化 → 0717 + 图解说明。
 
 ### Weekly record
@@ -283,4 +283,4 @@ assign signal = a & b;
 - 🟡 pending confirmation / low-risk observation
 - 🔵 resolved / closed
 
-<!-- ymzhu 2026-12-04 14:22 -->
+<!-- ymzhu 2026-12-21 18:55 -->

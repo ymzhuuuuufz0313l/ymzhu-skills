@@ -89,7 +89,7 @@ description: Maintain the team-share VitePress knowledge base and publish standa
 - **不画**：文字、代码、表格能讲清的，不配图。宁缺毋滥，不为配图而配图。
 - **简单图**（几步线性流程、简单进展、简单对比）：用速查表里的 flow / timeline / badge / statbar / pcard 组件，**不调用** `fireworks-tech-graph`。
 - **流程图 / 调用关系 / 层次结构**：优先 **Graphviz** 自动布局（避免手写 SVG 坐标错位）——`winget install graphviz`；写 DOT（可用 cluster 分组，范例 `team-share-public/scripts/script_flow.dot`）；`dot -Tsvg in.dot -o out.svg`；引用 `./out.svg`。
-- **架构图 / 数据流图 / 时序图 / UML**：调用 `fireworks-tech-graph` skill，按其「Workflow (Always Follow This Order)」章执行，产出 SVG（优先于 PNG）。
+- **架构图 / 数据流图 / 时序图 / UML**：调用 `fireworks-tech-graph` skill，按其「Workflow (Always Follow This Order)」章执行，产出 SVG（优先于 PNG）。站点内嵌图仍按本条用 fireworks 出 SVG；要可编辑 Visio（`.vsdx`）交付的流程图/时序图默认走 `visio-eng-diagram`。
 - **寄存器 / 地址映射图**：地址级特殊属性（如一个地址同时含两个 `chip_sel` 的字段）用「左侧色条 + 浅色背景带」：每个特殊地址一种强调色；地址标签同色加粗；caption 说明色条含义。仅限地址级；字段级差异（如 `LC_REG_MAPPING` 回拼字段）用红框或星标。示例：
   ```xml
   <rect x="90" y="308" width="810" height="122" fill="#ef4444" opacity="0.08" rx="8"/>
@@ -115,4 +115,4 @@ description: Maintain the team-share VitePress knowledge base and publish standa
 8. **图内数字 == 正文数字**：同一量一种写法；Σ片==中心值、分母==中心（不变式本体见 `blueprint-ui-style/references/figure-pipeline.md`）。改数字时正文/表/图同一次提交一起改。
 9. **站点体检**：改已建站点的图或数字之前，先按 `blueprint-ui-style/references/site-audit.md` 的 A0–A9 做只读体检再动手。
 
-<!-- ymzhu 2026-11-18 10:46 -->
+<!-- ymzhu 2026-12-21 18:55 -->

@@ -20,7 +20,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
 | **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | **表格 / 条形 / 环形图等** PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故）。**例外**：Visio 工程图模板（`visio-eng-diagram`）的 PNG 预览是 Pillow 2x 同源直出，**不适用 `G.S=4`**，`pil-table-render` 只作通用可读性底线 |
 | **「画时序图 / 逻辑时序图 / 波形图 / 流程图 / 设计思路图 / 工程流程图 / Visio 可编辑工程图（vsdx）/ xlsx 图文册」** | `visio-eng-diagram`（**时序图、流程图默认模板**；PNG 预览按本模板 **Pillow 2x 同源直出**，**不适用 `G.S=4`**，`pil-table-render` 只作通用可读性底线） | 读 §定位与路由 + §标准流程：`assets/` 核心库与骨架复制到条目 `gen/`、seed 放条目 `assets/`，改 build 脚本 → 跑 vsdx+png（+xlsx）→ `verify.py` ALL PASS → `read_image` 目检中文无豆腐块/无重叠越界；上站另按 §上站规则（布局与落位由站点线定）。注意：已验证样本仅时序图/设计思路·流程图；**架构图不默认用本模板**；用户明确要求 Visio/vsdx 交付架构图时须注明试作 `03.420b验证架构图_Visio新模板试作` 不如 fireworks（2026-12-21 裁定），或建议改用 fireworks |
-| 「架构图 / 系统架构图 / 模块结构图 / 模块框图 / 功能框图 / 数据通路·通道架构 / 要 SVG 或网页内嵌或动画的图 / 不要 Visio / 状态机图 / 数据流图 / UML / ER / 网络拓扑 / 时间线 / 寄存器图 / 地址映射图 / 非工程语境的泛称「流程图」」 | `fireworks-tech-graph`（**架构图默认**） | 架构图（系统架构、模块结构/框图、功能框图、数据通路/通道架构等）默认走 fireworks（2026-12-21 ymzhu 看过 Visio 试作后裁定：架构图 fireworks 效果更好）；时序图/流程图工程交付默认改走 `visio-eng-diagram`；要 SVG/网页内嵌/动画或不要 Visio 时也走 fireworks；状态机图/数据流图/UML/ER/拓扑/时间线/寄存器图/地址映射图与非工程语境的泛称「流程图」仍走它；站点内嵌/动效 SVG 仍归 `blueprint-ui-style`；只说时序图/流程图但上下文是站点动效/SVG、或拿不准要不要 Visio 时先问一句 |
+| 「架构图 / 系统架构图 / 模块结构图 / 模块框图 / 功能框图 / 数据通路·通道架构 / 要 SVG 或网页内嵌或动画的图 / 不要 Visio / 状态机图 / 数据流图 / UML / ER / 网络拓扑 / 时间线 / 寄存器图 / 地址映射图 / 复位域图 / 时钟域图等通用技术示意图 / 非工程语境的泛称「流程图」」 | `fireworks-tech-graph`（**架构图默认**） | 架构图（系统架构、模块结构/框图、功能框图、数据通路/通道架构等）默认走 fireworks（2026-12-21 ymzhu 看过 Visio 试作后裁定：架构图 fireworks 效果更好）；时序图/流程图工程交付默认改走 `visio-eng-diagram`；要 SVG/网页内嵌/动画或不要 Visio 时也走 fireworks；状态机图/数据流图/UML/ER/拓扑/时间线/寄存器图/地址映射图与非工程语境的泛称「流程图」仍走它；站点内嵌/动效 SVG 仍归 `blueprint-ui-style`；只说时序图/流程图但上下文是站点动效/SVG、或拿不准要不要 Visio 时先问一句；复位域图/时钟域图/状态机图/UML/ER/拓扑等通用技术示意图一律归 fireworks，不用 visio-eng-diagram |
 | 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
 
 > 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。
@@ -81,7 +81,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | `blueprint-ui-style` | 用户首选的蓝图工程风（blueprint engineering aesthetic）：网站、HTML 报告、页面美化统一画风 |
 > 审计协议 A0–A9 已并入 `blueprint-ui-style/references/site-audit.md`（2026-11-18 Q4=B 拍板，原独立 skill 撤销）。
 | `visio-eng-diagram` | **时序图 / 流程图默认模板（2026-12-21 起，Visio 试作后收窄）**：时序图（逻辑时序图/波形图）、流程图（设计思路图/工程流程图）→ Visio 原生可编辑 `.vsdx` + Pillow 2x 同源 PNG 预览（模板认可口径，不适用 `G.S=4`），可配 xlsx 图文册；核心库 `ngstyle.py`/`drawing.py`/种子/骨架自包含在 `assets/`（卡片为直角矩形、波形原语在 `build_timing.py`）。**已验证样本仅时序图（逻辑时序）与设计思路/流程图**；**架构图（系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等）不默认承接，默认归 `fireworks-tech-graph`**（2026-12-21 用户看过 `03.420b验证架构图_Visio新模板试作` 后裁定不如 fireworks）；用户明确要求 Visio/vsdx 架构图时可试作但须注明该裁定；上站仍按 `blueprint-ui-style` 图版生命周期、布局与落位由站点线按该站现状定 |
-| `fireworks-tech-graph` | 技术图（架构/数据流/状态机/ER/拓扑/时间线等）生成并导出 SVG+PNG；**架构图默认（2026-12-21 ymzhu 确认效果更好）**——系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等默认走它；要 SVG/网页内嵌/动画、不要 Visio 时也优先；状态机图/数据流图/UML/ER/网络拓扑/时间线/寄存器图/地址映射图等通用技术示意图仍走它；时序图/流程图工程交付默认走 `visio-eng-diagram`（非工程语境/动效场景仍可用 fireworks） |
+| `fireworks-tech-graph` | 技术图（架构/数据流/状态机/ER/拓扑/时间线等）生成并导出 SVG+PNG；**架构图默认（2026-12-21 ymzhu 确认效果更好）**——系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等默认走它；要 SVG/网页内嵌/动画、不要 Visio 时也优先；状态机图/数据流图/UML/ER/网络拓扑/时间线/寄存器图/地址映射图等通用技术示意图仍走它；时序图/流程图工程交付默认走 `visio-eng-diagram`（非工程语境/动效场景仍可用 fireworks）；复位域图/时钟域图等复位、时钟域示意及状态机图/UML/ER/拓扑等通用技术示意图一律归它（不在 visio-eng-diagram 默认范围） |
 | `project-control` | 工程目录骨架与落位规则：根目录白名单、回传五目录、内部分享/外部分享/GITHUB 命名、script 与 docs 维护、自检脚本；内部分享条目允许 Excel/Visio/EMF/PNG 图表交付物（readme 写清源/预览/重跑） |
 
 ### 工具 / 杂项
@@ -89,4 +89,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-21 18:39 -->
+<!-- ymzhu 2026-12-21 18:55 -->
