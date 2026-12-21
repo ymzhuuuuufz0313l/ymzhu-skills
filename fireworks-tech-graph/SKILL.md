@@ -8,11 +8,12 @@ description: >-
   or engineering concept. Do not use for photos, raster illustrations, image
   editing, decorative artwork, or quantitative data charts.
   中文触发词：架构图、流程图、数据流图、时序图、UML、状态机图、ER 图、网络拓扑、技术示意图、动画 SVG、动画图、寄存器图、地址映射图。
+  定位（2026-12-21 起，ymzhu 拍板）：时序图、模块结构图（模块框图/复位域图）、工程流程图等工程交付图默认改用 visio-eng-diagram（Visio 原生 .vsdx + Pillow 2x 同源预览 PNG 新模板）；本 skill 保留上述触发词仅作备选，用于系统架构图、要 SVG/网页内嵌/动画或不要 Visio 的场景，以及状态机图、数据流图、UML、ER、网络拓扑、时间线、寄存器图/地址映射图等通用技术示意图。
 ---
 
 # Fireworks Tech Graph
 
-> **定位（2026-12-21 起，ymzhu 拍板）**：时序图、模块结构图（模块框图/复位域图）、工程流程图等**工程交付图默认改用 `visio-eng-diagram`**（Visio 原生可编辑 `.vsdx` + Pillow 2x 同源预览 PNG 的新模板，2026-12-18 NG Unlock 09/08 同款；时序图与流程图已验证，系统架构图尚未在该模板验证）。本 skill 作为**备选**保留：仍在**系统架构图**、要 **SVG / 网页内嵌 / 动画**、或**不要 Visio** 的场景优先选用。站点内嵌/动效 SVG 与页面仍归 `blueprint-ui-style`。以下原文保留不动。
+> **定位（2026-12-21 起，ymzhu 拍板）**：时序图、模块结构图（模块框图/复位域图）、工程流程图等**工程交付图默认改用 `visio-eng-diagram`**（Visio 原生可编辑 `.vsdx` + Pillow 2x 同源预览 PNG 的新模板，2026-12-18 NG Unlock 09/08 同款）。该模板**已验证样本只有：时序图（逻辑时序）、设计思路图/流程图**；**模块结构图/模块框图/复位域图等尚无已验收样本**（模板已备原语，属试作/待样例验证，首次用须在交付说明标注）；**系统架构图尚未在该模板验证**。本 skill 作为**备选**保留：仍在**系统架构图**、要 **SVG / 网页内嵌 / 动画**、或**不要 Visio** 的场景，以及状态机图、数据流图、UML、ER、网络拓扑、时间线、寄存器图/地址映射图等通用技术示意图优先选用。触发词保留只为命中备选场景；站点内嵌/动效 SVG 与页面仍归 `blueprint-ui-style`。以下原文保留不动。
 
 Generate production-quality SVG technical diagrams exported as PNG via `cairosvg` (recommended), `rsvg-convert`, or `puppeteer`.
 
@@ -495,4 +496,4 @@ These patterns appear frequently — internalize them:
 **Multi-Agent**: Orchestrator → [SubAgent A / SubAgent B / SubAgent C] → Aggregator → Output
 **Tool Call Flow**: LLM → Tool Selector → Tool Execution → Result Parser → LLM (loop)
 
-<!-- ymzhu 2026-12-21 17:43 -->
+<!-- ymzhu 2026-12-21 18:04 -->

@@ -5,16 +5,16 @@ description: PIL（Pillow）表格图 / 对比图渲染规范，含两套规范�
 
 # PIL 表格图渲染规范
 
-> **入口指针（2026-12-21）**：时序图 / 模块结构图等 Visio 工程图模板的 PNG 预览（Pillow 从同一 Visio 坐标 2x 直出，`.vsdx` + PNG）按 `visio-eng-diagram` 做；本 skill 的通用 PNG 底线（超采样、字体、可读性）仍然适用。表格图 / 条形图 / 环形图仍在本文。
+> **入口指针（2026-12-21，经独立评审 R1 修订）**：时序图 / 模块结构图等 Visio 工程图模板（`.vsdx` + PNG 预览）按 `visio-eng-diagram` 做：它的 PNG 是 Pillow 从同一 Visio 坐标 **2x 同源直出**，这是模板认可口径，**不适用本 skill 的 `G.S=4` /「像素=逻辑×4」**；`G.S=4` 只约束 `_gen_be_review_images` 的表格 / 条形 / 环形图渲染器。本 skill 对 Visio 模板只作通用可读性底线（中文微软雅黑/英文 Arial、1:1 目检字形、禁 rsvg 直出重渲染）仍然适用；表格图 / 条形图 / 环形图仍按本文。
 >
 > 本文件含**两套互不混用**的表格图规范：做 PowerPro / teal 表头表格图看「一、」，做 STA csv 表格图（2M23 to-signoff 风格）或 matplotlib 组成图/对比图看「二、」。两套规范冲突时（如逐字符 `draw_mixed` 混排、数值精度），**按所做的图属于哪一类选对应小节**，不要跨节混用规则。
 
 ## 零、出 PNG 前先读（2026-12-02 ymzhu 指令，两次糊图事故后置顶）
 
-1. **超采样 `G.S = 4`**（`import _gen_be_review_images as G` 后**立刻显式赋值** `G.S = 4`——模块默认是 2，不覆盖就是糊图；字体在 `_font()` 调用时乘 S，所以覆盖即全局生效）。PNG 像素尺寸 = SVG 逻辑尺寸 × 4。
+1. **超采样 `G.S = 4`**（`import _gen_be_review_images as G` 后**立刻显式赋值** `G.S = 4`——模块默认是 2，不覆盖就是糊图；字体在 `_font()` 调用时乘 S，所以覆盖即全局生效）。PNG 像素尺寸 = SVG 逻辑尺寸 × 4。**适用范围**：仅 `_gen_be_review_images` 的表格 / 条形 / 环形图等本 skill 渲染器；Visio 工程图模板（`visio-eng-diagram`）的 Pillow **2x 同源直出**是模板认可口径，**不套用本条**，按该 skill。
 2. **禁 rsvg-convert / cairosvg 直出**：没有规范字体（Consolas + 微软雅黑）与度量，必糊。PIL 走 `G.*` 字体族；SVG→PNG 一律 **Edge 无头 `--force-device-scale-factor=2`**（`render_png_1118v1.py` 流程）。
 3. 交图前**裁一块 1:1 像素目检**字形边缘；只看缩略预览不算。
-4. 本 skill 与 `blueprint-ui-style` **可叠加**：后者管布局/配色/归档，**PNG 渲染方法只认本文件**。
+4. 本 skill 与 `blueprint-ui-style` **可叠加**：后者管布局/配色/归档；**表格 / 条形 / 环形等本 skill 渲染器的 PNG 渲染方法只认本文件**。Visio 工程图模板（`visio-eng-diagram`）的 2x 同源 PNG 预览按其模板口径，不在此列；本 skill 对它只作通用可读性底线（字体规范、1:1 目检、禁 rsvg 重渲染）。
 
 ## 一、PowerPro / teal 表头表格图
 
@@ -71,7 +71,7 @@ description: PIL（Pillow）表格图 / 对比图渲染规范，含两套规范�
 - **样式函数库**（import 复用，勿复制）：`E:\project\team-share-public\synthesis-integration-flow-guide\script\_gen_be_review_images.py`
   （G.TEAL/G.INK/G.RED_TX/G.RED_BG/G.ZEBRA/G.GRID、title_bar、draw_mixed、F_MONO/F_CJK 字体）
 - **Python**：`E:\project\team-share-public\synthesis-integration-flow-guide\script\.venv\Scripts\python.exe`（PIL+numpy 已装）
-- 超采样 **G.S=4**（防 PPT 缩放糊）。
+- 超采样 **G.S=4**（防 PPT 缩放糊；仅本节的表格图渲染器，Visio 模板见 §零）。
 
 ### 样式规范（2M23 原版，ymzhu 2026-10-08 定稿）
 
@@ -153,4 +153,4 @@ plt.rcParams['axes.unicode_minus'] = False
 - 中文标签用 `\n` 控制宽度
 - 需要安装 matplotlib：`pip install matplotlib`
 - 环形图口径不变式（Σ片==中心、分母==中心、残差片显式登记、负残差 SystemExit）**规则本体见 `blueprint-ui-style/references/figure-pipeline.md` §4**，此处不重复；2M23 独立交付图同样适用该不变式。
-<!-- ymzhu 2026-12-21 17:43 -->
+<!-- ymzhu 2026-12-21 18:04 -->
