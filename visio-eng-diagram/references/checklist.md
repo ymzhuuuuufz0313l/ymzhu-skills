@@ -10,6 +10,7 @@
 - [ ] A3 现役 RTL、提案副本、建议电路（未实现）、已删除旧逻辑（反事实）、黑盒假设在图上可区分（颜色/线型/红叉/灰底），图例或页脚/脚注明文说明。
 - [ ] A4 建议电路明确写"建议/示意，非已实现 RTL"；未改成正式 RTL 时说明里不写"已实现"。
 - [ ] A5 图型口径如实：本模板只默认承接时序图（逻辑时序）与设计思路图/流程图，08/09 已验收样本也仅这两类；架构图（系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等）默认归 `fireworks-tech-graph`，不得用本模板默认画、不宣称已验证。用户明确要求 Visio/可编辑 `.vsdx` 交付架构图而试用本模板时，交付说明须写"试作 `03.420b验证架构图_Visio新模板试作` 显示效果不如 fireworks，用户 2026-12-21 裁定架构图默认 fireworks"。
+- [ ] A6 面板图：仿真采样行与 RTL 静态推导行在图上可辨（静态行名后灰字「静」），页脚写明 trace 出处与「本图未重跑仿真」；T0 对齐 trace 第一个采样，复位段不计入 T0。
 
 ## B. 版式与内容
 
@@ -20,14 +21,17 @@
 - [ ] B5 流程图页脚含 `logical flow, not simulation` 与现役/建议线型图例。
 - [ ] B6 页脚左 = 数据来源（文件:行号/条目），右 = 免责声明 + 内容日期。
 - [ ] B7 波形原语 `step/pulse/busrow` 来自 `build_timing.py` 骨架（不在 ngstyle.py）；卡片为直角矩形；需要圆角时自行改库并重跑目检，不改产物。
+- [ ] B8 面板图：标题只有「项目 / 模式 / 主题」+ 一行条件 + 至多一行来源说明；脚注每面板 ≤4 行且带 `文件:行号`；无「读法 / 图例」说明框；相邻波形行有净空（`SD_CLK` / `SD_CLK_INV` 这类互补行不贴合）；电路连线不穿符号、网络标号贴各自的线。
 
 ## C. 产物与可复现
 
 - [ ] C1 条目内 `gen/ngstyle.py`、`gen/drawing.py`、`gen/build_*.py` 与 `assets/visio_seed.vsdx` 齐全；seed 在条目 `assets/`（不是 `gen/assets/`）。
 - [ ] C2 在条目根 `python gen/build_timing.py` / `build_flow.py` 退出码 0，生成 `<name>.vsdx` 与 `<name>.png` 在条目根。
+- [ ] C2b 画面板图时：`gen/panel_kit.py` 与骨架改写的 `gen/build_panels.py` 齐全，波形逐拍数据从条目内 JSON 读（不硬编码）。
 - [ ] C3 PNG 像素尺寸 = 逻辑尺寸 × 2（如 2040×1400 → 4080×2800；模板认可口径，不套用 `G.S=4`）；Visio 文件非空、VSDX zip 可读、`visio/pages/page1.xml` 可解析。
 - [ ] C4 需要图文册时 `图文册.xlsx` 由 `gen/build_xlsx.py` 生成，3 个 sheet，内嵌图字节与磁盘 PNG 一致（openpyxl 可打开）。
 - [ ] C5 `python gen/verify.py` 输出 `RESULT: ALL PASS (N PASS, 0 FAIL)` 且退出码 0；期望表已按本项目重写（不是照搬 NG 的 `EXPECT`/`PICS`）。
+- [ ] C5b 面板图 verify：`check_layout()` 0 问题；标为仿真采样的行逐拍回比对 trace 文件（T0 = 第一个采样），并有反向用例证明该比对能抓错。
 - [ ] C6 干净目录重跑可复现；脚本无运行时刻混入图中内容；`gen/__pycache__` 已清理。
 - [ ] C7 条目 `readme.md` 已写（条目必备，可按需另加主文档），逐件说明源 / 预览 / 重跑命令，并含：事实来源与口径、逐区/逐行图释、现役 vs 建议、verify 结论、目检结论、文件清单。
 
@@ -53,4 +57,4 @@
 - [ ] F6 站点校验门全过（exit 0），有输出证据。
 - [ ] F7 独立审查（审查者 ≠ 制作者）verdict=PASS，报告落盘；审查协议按 `blueprint-ui-style/references/site-audit.md`（A0–A9）+ `blueprint-ui-style` §验证门 1–8。
 
-<!-- ymzhu 2026-12-21 18:39 -->
+<!-- ymzhu 2026-12-22 19:26 -->
