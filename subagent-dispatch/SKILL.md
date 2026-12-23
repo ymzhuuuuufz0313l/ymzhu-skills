@@ -13,8 +13,8 @@ disable-model-invocation: false
 
 | 模型 | 定位（2026-09-30 用户策略） |
 |---|---|
-| GLM-5.3 / GLM-5.3-flash / GLM-5.3-flashx | **默认主力**：已开 GLM 高级别套餐，一切派发优先 GLM 系（高强度用 GLM-5.4；GLM-5.3；快/大规模用 flash；不确定就直派继承当前路由） |
-| DeepSeek（xxw/DeepSeek） | **xxw 首选**：xxw provider 下的 DeepSeek 模型（baseURL 172.16.185.4:3000/v1）。**多 subagent 时，xxw 提供的模型（Qwen / DeepSeek）里 DeepSeek 接通就优先用 xxw/DeepSeek**；仅 xxw/DeepSeek 不可用（API 报错/超时/不接通）才 fallback 到 xxw/Qwen。⚠️ 需 subagent `allowedModels` 显式含 `xxw/DeepSeek`（2026-11-06 已加进 `profiles/desktop/cordis.patch.yml`；显式 `provider+model` 可绕过 catalog 热加载，不重启即用）。 |
+| DeepSeek（xxw/DeepSeek） | **默认主力（2026-12-23 ymzhu 指令「不要再用GLM5.4这个傻逼模型了 用DEEPSEEK」）**：xxw provider 下的 DeepSeek 模型（baseURL 172.16.185.4:3000/v1），一切实质派发（绘制/审查/分析）优先 xxw/DeepSeek。⚠️ 上下文比 GLM 小得多（2026-12-23 两次"ran out of room"实例），任务书必须短、全程切片纪律（≤150 行/次），事实先落盘 JSON/中间件再交给它，超长任务拆段派。仅 xxw/DeepSeek 不可用（API 报错/超时/不接通）才 fallback 到 xxw/Qwen。需 subagent `allowedModels` 显式含 `xxw/DeepSeek`（2026-11-06 已加进 `profiles/desktop/cordis.patch.yml`；显式 `provider+model` 可绕过 catalog 热加载，不重启即用）。 |
+| GLM-5.3 / GLM-5.4 / GLM-5.3-flash / GLM-5.3-flashx | **停用为默认（2026-12-23 ymzhu 指令）**：ymzhu 点名批评 GLM-5.4 产出质量（整树图 R1 引入 MUX 腿向对调错误）。仅在用户明确点名 GLM 时使用。 |
 | Qwen（xxw/Qwen） | **xxw fallback**：⚠️ 仅 256K 上下文的小模型，xxw/DeepSeek 不可用时的兜底。派发输入必须精简：prompt 紧凑自包含（目标 + 必要文件路径），让 Qwen 自己去读文件，绝不内联大段文件内容、长背景或长输出 |
 
 **实测事实（2026-09-29/30）**：`subagent` 支持 `provider`/`model` 跨模型覆盖（Qwen / GLM-5.3 均实测通过）。同模型同任务对比：subagent 与 agent-teams 成员产出质量相当，subagent 更快、机制更轻。**默认用 subagent，不建 agent-teams 队**（除非用户明确要求团队模式）。agent-teams 插件自桌面 0.2.0-rc.2 起全功能正常（2026-10-04 实测：建队/调度/任务板/成员执行/完成报告全链路通过），用户点名团队模式时直接用。
@@ -23,7 +23,7 @@ disable-model-invocation: false
 
 ## 派发协议
 
-1. **选模型**：默认 GLM 系（高强度任务 GLM-5.3；快/大规模 GLM-5.3-flash；不确定就直派继承当前路由）。**多 subagent 时，对 xxw 提供的模型（Qwen / DeepSeek）：xxw/DeepSeek 接通就优先选 xxw/DeepSeek**（显式 `provider=xxw, model=DeepSeek`），仅 xxw/DeepSeek 不可用（API 报错/超时/不接通）才 fallback 到 xxw/Qwen。"xxw/DeepSeek 接通"判断：显式路由能正常调用（无 API 报错/超时）即接通。
+1. **选模型（2026-12-23 起）**：默认 **xxw/DeepSeek**（显式 `provider=xxw, model=DeepSeek`）；GLM 系仅在用户点名时用。xxw/DeepSeek 上下文小：任务书短 + 切片纪律 + 事实落盘后接手（多次实例：整段任务书直接爆上下文）。xxw/DeepSeek 不可用（API 报错/超时）才 fallback xxw/Qwen。"接通"判断：显式路由能正常调用即接通。
 2. **交叉验证与脏活派发（由模型判断，非机械）**：派发实质工作任务时，**由你思考判断**是否需要额外派发交叉验证——不要求每个任务都同步双派。交叉验证模型按第 1 步规则选（xxw 场景：DeepSeek 接通优先 xxw/DeepSeek，否则 xxw/Qwen）。
 
    **值得派发的场景（鼓励多派，不必吝啬 token）：**
@@ -132,4 +132,4 @@ disable-model-invocation: false
    待确认：<没有就省略>
    ```
 
-<!-- ymzhu 2026-12-18 17:31 -->
+<!-- ymzhu 2026-12-23 15:41 -->
