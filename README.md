@@ -72,7 +72,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `agent-teams-router` | 判断任务是否适合启用 Agent Teams 多智能体模式，给激活方式与成本控制 |
-| `subagent-dispatch` | 派发 subagent 前的模型选择与确认协议（多模型分工：QWEN/GLM 等）；含上下文纪律（成员侧 + 主代理侧：2~3 路封顶、派完就等、阶段性压缩、`create_goal` + 多 session）、并发纪律、并行调研/实现的 md 交付模式（2026-12-18） |
+| `subagent-dispatch` | 派发 subagent 前的模型选择与确认协议（**2026-12-23 起：GLM 全系停用；默认 xxw/DeepSeek，仅不可用时 fallback xxw/Qwen**）；含上下文纪律（成员侧 + 主代理侧：2~3 路封顶、派完就等、阶段性压缩、`create_goal` + 多 session）、并发纪律、并行调研/实现的 md 交付模式（2026-12-18） |
 
 ### 可视化 / UI
 

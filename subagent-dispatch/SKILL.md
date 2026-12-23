@@ -9,22 +9,21 @@ disable-model-invocation: false
 派发子代理前，按下面的分工选模型，并在需要时先让用户确认，再派。
 本策略针对**本桌面已授权的子代理模型**（见 DSH 设置「Subagent」页）。
 
-## 模型分工（本桌面已授权）
+## 模型分工（2026-12-23 16:58 ymzhu 定稿：GLM 全系停用）
 
 | 模型 | 定位（2026-09-30 用户策略） |
 |---|---|
-| DeepSeek（xxw/DeepSeek） | **默认主力（2026-12-23 ymzhu 指令「不要再用GLM5.4这个傻逼模型了 用DEEPSEEK」）**：xxw provider 下的 DeepSeek 模型（baseURL 172.16.185.4:3000/v1），一切实质派发（绘制/审查/分析）优先 xxw/DeepSeek。⚠️ 上下文比 GLM 小得多（2026-12-23 两次"ran out of room"实例），任务书必须短、全程切片纪律（≤150 行/次），事实先落盘 JSON/中间件再交给它，超长任务拆段派。仅 xxw/DeepSeek 不可用（API 报错/超时/不接通）才 fallback 到 xxw/Qwen。需 subagent `allowedModels` 显式含 `xxw/DeepSeek`（2026-11-06 已加进 `profiles/desktop/cordis.patch.yml`；显式 `provider+model` 可绕过 catalog 热加载，不重启即用）。 |
-| GLM-5.4 | **禁止（ymzhu 2026-12-23 两次指令：「不要再用GLM5.4这个傻逼模型了」「禁止使用GLM5.4」）**：任何派发一律不得使用 GLM-5.4（实例：整树图 R1 引入 MUX 腿向对调 high 错误）。 |
-| GLM-5.3 / GLM-5.3-flash / GLM-5.3-flashx | 停用为默认（2026-12-23）：仅在用户明确点名 GLM（且非 5.4）时使用。 |
+| DeepSeek（xxw/DeepSeek） | **默认主力、唯一首选**：xxw provider 下的 DeepSeek 模型（baseURL 172.16.185.4:3000/v1），一切实质派发（绘制/审查/分析）优先 xxw/DeepSeek。⚠️ 上下文小（2026-12-23 两次"ran out of room"实例），任务书必须短、全程切片纪律（≤150 行/次），事实先落盘 JSON/中间件再交给它，超长任务拆段派。仅 xxw/DeepSeek 不可用（API 报错/超时/不接通）才 fallback 到 xxw/Qwen。需 subagent `allowedModels` 显式含 `xxw/DeepSeek`（2026-11-06 已加进 `profiles/desktop/cordis.patch.yml`；显式 `provider+model` 可绕过 catalog 热加载，不重启即用）。 |
 | Qwen（xxw/Qwen） | **xxw fallback**：⚠️ 仅 256K 上下文的小模型，xxw/DeepSeek 不可用时的兜底。派发输入必须精简：prompt 紧凑自包含（目标 + 必要文件路径），让 Qwen 自己去读文件，绝不内联大段文件内容、长背景或长输出 |
+| GLM 全系（zai-coding-cn 下全部型号：5.4、5.3、5.3-flash、5.3-flashx、5.3-highspeed 等） | **全部停用（ymzhu 2026-12-23 16:58 指令「所有glm模型停用」）**：不派发、不 fallback、不因点名而自动启用；已从 subagent `allowedModels` 移除。恢复须 ymzhu 明确改回本策略。历史教训：GLM-5.4 在整树图 R1 引入 MUX 腿向对调 high 错误；同日 GLM 会话多次上下文/质量事故。 |
 
-**实测事实（2026-09-29/30）**：`subagent` 支持 `provider`/`model` 跨模型覆盖（Qwen / GLM-5.3 均实测通过）。同模型同任务对比：subagent 与 agent-teams 成员产出质量相当，subagent 更快、机制更轻。**默认用 subagent，不建 agent-teams 队**（除非用户明确要求团队模式）。agent-teams 插件自桌面 0.2.0-rc.2 起全功能正常（2026-10-04 实测：建队/调度/任务板/成员执行/完成报告全链路通过），用户点名团队模式时直接用。
+**实测事实（2026-09-29/30）**：`subagent` 支持 `provider`/`model` 跨模型覆盖（Qwen 实测通过）。同模型同任务对比：subagent 与 agent-teams 成员产出质量相当，subagent 更快、机制更轻。**默认用 subagent，不建 agent-teams 队**（除非用户明确要求团队模式）。agent-teams 插件自桌面 0.2.0-rc.2 起全功能正常（2026-10-04 实测：建队/调度/任务板/成员执行/完成报告全链路通过），用户点名团队模式时直接用。
 
-**Qwen 接入坑（2026-10-28 实测排障）**：ZCode 对所有 anthropic-messages 格式的自定义供应商，内置推理映射是 GLM 专有格式——`thinking: {"type":"adaptive"}` + `output_config: {"effort":...}`。**Qwen 走 new-api 网关时这两个字段各答自触发 400 invalid_request**，症状是子代理请求被随机拒（N 路并发挂 1~2 路、换子代理也复发、重试无效）。修复：在 provider_config.json 的 Qwen 模型条目 optionSpecs 里写入兼容映射（已固化）：`reasoningLevel == "disabled" ? {"thinking":{"type":"disabled"}} : {"thinking":{"type":"enabled","budget_tokens":8192}}`。⚠️ 若在 UI 里重开「智能配置」或重存模型配置，此覆盖会被内置映射覆盖回去，需重写。排障方法：ZCode 配置热重载（改 provider_config.json 立即生效），可指向本地日志代理抓真实请求字节，再用原始字节重放 + 逐字段二分定位。
+**Qwen 接入坑（2026-10-28 实测排障）**：ZCode 对所有 anthropic-messages 格式的自定义供应商，内置推理映射是另一家模型的专有格式——`thinking: {"type":"adaptive"}` + `output_config: {"effort":...}`。**Qwen 走 new-api 网关时这两个字段各答自触发 400 invalid_request**，症状是子代理请求被随机拒（N 路并发挂 1~2 路、换子代理也复发、重试无效）。修复：在 provider_config.json 的 Qwen 模型条目 optionSpecs 里写入兼容映射（已固化）：`reasoningLevel == "disabled" ? {"thinking":{"type":"disabled"}} : {"thinking":{"type":"enabled","budget_tokens":8192}}`。⚠️ 若在 UI 里重开「智能配置」或重存模型配置，此覆盖会被内置映射覆盖回去，需重写。排障方法：ZCode 配置热重载（改 provider_config.json 立即生效），可指向本地日志代理抓真实请求字节，再用原始字节重放 + 逐字段二分定位。
 
 ## 派发协议
 
-1. **选模型（2026-12-23 起）**：默认 **xxw/DeepSeek**（显式 `provider=xxw, model=DeepSeek`）；GLM-5.4 一律禁止（ymzhu 2026-12-23 指令），GLM 其余型号仅在用户点名时用。xxw/DeepSeek 上下文小：任务书短 + 切片纪律 + 事实落盘后接手（多次实例：整段任务书直接爆上下文）。xxw/DeepSeek 不可用（API 报错/超时）才 fallback xxw/Qwen。"接通"判断：显式路由能正常调用即接通。
+1. **选模型（2026-12-23 16:58 定稿）**：默认且首选 **xxw/DeepSeek**（显式 `provider=xxw, model=DeepSeek`）；**GLM 全系停用**，不得派发、不得 fallback、不因点名启用。xxw/DeepSeek 上下文小：任务书短 + 切片纪律 + 事实落盘后接手（多次实例：整段任务书直接爆上下文）。xxw/DeepSeek 不可用（API 报错/超时）才 fallback **xxw/Qwen**。"接通"判断：显式路由能正常调用即接通。派发前若发现路由不是 xxw/DeepSeek 或 xxw/Qwen，停下改路由。
 2. **交叉验证与脏活派发（由模型判断，非机械）**：派发实质工作任务时，**由你思考判断**是否需要额外派发交叉验证——不要求每个任务都同步双派。交叉验证模型按第 1 步规则选（xxw 场景：DeepSeek 接通优先 xxw/DeepSeek，否则 xxw/Qwen）。
 
    **值得派发的场景（鼓励多派，不必吝啬 token）：**
@@ -133,4 +132,4 @@ disable-model-invocation: false
    待确认：<没有就省略>
    ```
 
-<!-- ymzhu 2026-12-23 15:47 -->
+<!-- ymzhu 2026-12-23 16:59 -->
