@@ -13,8 +13,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「改图 / 重生成图 / 图里数字不对 / 图跟正文不一致 / 环形图加起来不对 / 归档旧图」 | `blueprint-ui-style` | 跑生成器 `--out` 与线上 `cmp`，别先手改 SVG；数字核对用 `references/figure-pipeline.md` |
 | 「审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 `references/site-audit.md`，A0–A9 逐项，只读，报告落 `修改记录/` |
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
-| 「用 AgentTeams / 并行拆线 / 多站审计」 | `agent-teams-router` | 判断能否拆线 → 站点审计编排模板 |
-| 「派子代理 / 分发 subagent / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律（成员侧切片落盘 + 主代理侧 2~3 路封顶、派完就 `wait_agent`、不读大 md 正文）+ 并发纪律 |
+| 「派子代理 / 分发 subagent / 用户明确要求团队并行 / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律（成员侧切片落盘 + 主代理侧 2~3 路封顶、派完就 `wait_agent`、不读大 md 正文）+ 并发纪律 |
 | 「多路并行调研 / 分头调查后出方案 / 每路把结论写成独立 md」 | `subagent-dispatch` | 读 §并行调研 / 实现的 md 交付模式：各线写各自独立 md，关闭消息 ≤3~5 行 + 路径，captain 只写 readme |
 | 「记录变更 / 更新 CHANGES / 签名规则」 | `workflow-maintainer` | CHANGES 追加式 + 文件尾签名 |
 | 「做表格图 / 条形图 / 环形图 / donut / PowerPro 图」 | `pil-table-render` | 选第一节还是第二节，禁逐行几何覆盖 |
@@ -34,7 +33,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 - 新增 skill 时：独立目录 + `SKILL.md`，职责尽量合并进已有 skill，避免拆太碎；**新增后必须回填上面「任务路由表」**（否则以后的任务找不到入口）。
 - **改动任何 skill 后必跑 `python check_skills.py`（exit 0 才算可提交）**：校验 frontmatter/尾签名唯一/全 LF/路由表↔目录双向一致/references 指针有效；`--negatest` 自证有牙。
 
-## Skill 一览（29 个）
+## Skill 一览（26 个）
 
 ### 芯片设计 / RTL
 
@@ -47,7 +46,6 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | `digital-backend-pitfalls` | 数字后端经验坑集：cell 引用稳定性（post-route 探针/999 哨兵）、跨工具 SDC、ICG 复位机制、蓝/红路径约束矩阵（DC/PT vs Innovus/ICC） |
 | `netlist-metal-eco` | 网表级金属层 ECO：死锥分析找可复用门（`&~`/AND2B1/NAND2B1）+ 三步金属层重接线 + 极性判定 + 驱动/时序/功能风险闸门；判断"只改走线可不可行" |
 | `power-clinic` | DC 后网表（pre-APR）功耗会诊与 ECO：PowerPro 四场景 × 网表时钟网谱系 × RTL 定性三方交叉体检 → 网表裸挂 flop 底表 + EN 回溯 + RTL「DC 不敢做」四类/「FF 冗余」四形态 → ECO 候选清单（用户拍板）→ 网表先行加叶子级 ICG/删冗余寄存器（CTS 树不动）→ RTL 跟上 → Yosys miter + LEC + case 三道证据；树级时钟/架构重构/PTPX 不在范围 |
-| `local-simulation` | Windows 本机开源工具链（Icarus Verilog + GTKWave / Yosys）跑 Verilog/SV 模块，不依赖 VCS/UVM |
 | `xilinx-suite` | Xilinx(AMD) FPGA/MPSoC 全工具链参考：Vivado XDC 约束、Tcl、综合实现、报告分析、CDC/时序例外（源自 MIT 开源库，按 HK1V11 VU440 场景改编） |
 | `server-pack-overlay` | 服务器回传包（PACK_TAR_*.tar.gz）提取 + 合并式覆盖规则（SYNTHESIS/HDL/DV_TCON_C 三类包口径） |
 | `version-archive` | 多版本归档目录维护规则：目录内 CHANGES.md 总览 + README 版本速查表 + 双轨记录 |
@@ -64,14 +62,12 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | `workflow-maintainer` | 维护工作流偏好、变更日志（CHANGES.md）、文件尾签名规则 |
 | `report-organizer` | 整理 Markdown 报告并按规则移入 `E:/report` |
 | `project-init` | 新开空目录时初始化整套 AGENTS.md 项目上下文体系（根级/.kimi/子模块 + README） |
-| `dated-plan-mode` | 计划模式 + 钩子自动同步计划文件到 `{workdir}/plan/MMDD_pN_{slug}.md` |
 | `feature-sandbox` | 为新增独立功能/模块建隔离开发工作区，不污染主项目 changelog |
 
 ### 多智能体协作
 
 | Skill | 做什么 |
 |---|---|
-| `agent-teams-router` | 判断任务是否适合启用 Agent Teams 多智能体模式，给激活方式与成本控制 |
 | `subagent-dispatch` | 派发 subagent 前的模型选择与确认协议（**2026-12-23 起：GLM 全系停用；默认 xxw/DeepSeek，仅不可用时 fallback xxw/Qwen**）；含上下文纪律（成员侧 + 主代理侧：2~3 路封顶、派完就等、阶段性压缩、`create_goal` + 多 session）、并发纪律、并行调研/实现的 md 交付模式（2026-12-18） |
 
 ### 可视化 / UI
@@ -89,4 +85,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-21 18:55 -->
+<!-- ymzhu 2026-12-24 11:38 -->

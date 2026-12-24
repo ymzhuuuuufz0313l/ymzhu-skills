@@ -91,7 +91,7 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 
 **docs**：只放规则类长期文档（agent 规则、ADR、术语表）。分析类文档：已对外发布的直接删，未发布的进内部分享的日期文件夹。
 
-**plan**：计划文件目录，.gitignore 忽略 `plan/*.md`（dated-plan-mode 自动同步）。
+**plan**：计划文件目录，.gitignore 忽略 `plan/*.md`，按工程计划约定手动维护。
 
 **分享目录配套代码规范（内部分享 / 外部分享通用，2026-12-03 ymzhu 定）**
 
@@ -118,6 +118,6 @@ init 会建的东西：回传目录（各带 README）、`GITHUB/`（README + PP
 - hk1v11-delivery-gate：闸门；preflight 调用本 skill 的 check
 - team-share：对外发布
 - project-init：生成 AGENTS.md 等上下文文档。新工程的顺序是先 project-control init 建目录，再 project-init 写文档
-- version-archive、local-simulation、dated-plan-mode：各自管理特例目录、仿真目录、计划目录
+- version-archive：多版本归档目录维护规则
 
-<!-- ymzhu 2026-12-18 17:02 -->
+<!-- ymzhu 2026-12-24 11:38 -->

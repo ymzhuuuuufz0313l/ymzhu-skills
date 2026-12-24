@@ -69,7 +69,7 @@ severity 口径：**blocker** = 图与正文/数据矛盾且已对外可见；**
 - 画风、目录契约、归档规则、验证门 5–8 → `blueprint-ui-style`（本 skill 只引用不复制）。
 - 生成器模板与 `_siteio.py` 代码 → `blueprint-ui-style/references/figure-pipeline.md`。
 - 审计跑完之后怎么交付 → `hk1v11-delivery-gate`。
-- 要并行拆成多站多线 → `agent-teams-router`（每站一条线，成员必须只读）。
+- 用户明确要求多站并行审计时 → `subagent-dispatch`（每站只读核查，主代理汇总）。
 - 派成员时先读 `subagent-dispatch`（含上下文纪律与共享工作区并发纪律）。
 
-<!-- ymzhu 2026-11-30 17:19 -->
+<!-- ymzhu 2026-12-24 11:38 -->

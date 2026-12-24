@@ -339,5 +339,5 @@ ymzhu 2026-11-24 定的规矩：**体检的产出直接写成 GitHub issue**，�
 - `digital-backend-pitfalls`：ICG 复位两大坑、cell 引用稳定性
 - `hk1v11-delivery-gate`：RTL 侧 L2 闸门
 - `rtl-code-review` / `rtl-signal-trace`：RTL 跟上后的评审
-- `local-simulation`：Yosys miter 的本机环境
-<!-- ymzhu 2026-11-25 17:18 -->
+- Yosys miter 的工具配置与执行条件按 HK1V11 项目验证约定处理
+<!-- ymzhu 2026-12-24 11:38 -->

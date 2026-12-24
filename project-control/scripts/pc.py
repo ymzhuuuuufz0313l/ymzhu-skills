@@ -128,7 +128,7 @@ def readme_for(kind, name, cfg):
     if kind == "docs":
         return "# docs\n\n只放规则类长期文档：agent 规则（agents/）、架构决定（adr/）、术语表（GLOSSARY.md）。分析类文档进 内部分享/；已对外发布的直接删。\n%s" % md_sign()
     if kind == "local_simulation":
-        return "# local_simulation\n\n本机仿真工作区（local-simulation skill）。\n%s" % md_sign()
+        return "# local_simulation\n\n本机仿真工作区。\n%s" % md_sign()
     return "# %s\n\n%s" % (name, md_sign())
 
 
@@ -173,7 +173,7 @@ def cmd_init(root, a):
         elif t == "local_simulation":
             mk(os.path.join(t, "README.md"), "local_simulation")
         elif t == "plan":
-            pass                                        # 只登记进白名单，不预建：dated-plan-mode 用到时自建
+            pass                                        # 只登记进白名单，不预建；需要时由工程计划流程创建
         else:
             mk(os.path.join(t, "README.md"), t, t)
     cfg_p = os.path.join(root, CFG_REL)
@@ -361,4 +361,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# ymzhu 2026-12-03 14:09
+# ymzhu 2026-12-24 11:38
