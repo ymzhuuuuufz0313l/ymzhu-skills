@@ -5,8 +5,8 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
 # Blueprint UI Style（蓝图工程风）—— 用户首选画风
 
-> 起源：2026-09-07 team-share-public `hk1v11-lc-cpuwr-history` 首页重构，用户确认"这个画风不错，优先用这个画风"。
-> 参考实现：`E:\project\team-share-public\hk1v11-lc-cpuwr-history\index.html`；组件完整版 `hk1v11-synthesis-postpt-practice\`。
+> **首选样式（2026-12-24 用户确认）**　技术站点默认沿用 [420b 首页](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/) 的标题与单行导航，以及 [整体架构](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/architecture.html) 的章节排版。参照本机 `E:\project\team-share-public\hk1v11-longcode-420b-verification\`，用户认可的样式基线是 `d3c97d1`。
+> 首页用墨蓝网格、琥珀色短标识和暖白衬线大标题，配一句导语和主题示意。顶部按主题分组，右侧搜索和动效开关。内页左侧本页目录，右侧用简短结论带出图表与正文。复用布局和阅读顺序，按新主题换文案、数据和示意图。局部修改保留原站其余样式。
 
 ## 使用规则（重要）
 
@@ -22,15 +22,15 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
    | 任务长相 | 必读 | references |
    |---|---|---|
-   | 建新站 / 骨架改造 | 本文§新站 + | `references/sitebuild.md` |
-   | 页面美化 / 改组件 | 本文§设计系统指针 + | `references/design-tokens.md` `references/components.md` |
-   | 加动画版 / 改动效 | 本文§v4 核心契约 + | `references/anim-v4.md` |
+   | 建新站 / 骨架改造 | 本文§新站 | `references/sitebuild.md`、`references/components.md` |
+   | 页面美化 / 改组件 / 历史注记 | 本文§设计系统和内容原则 | `references/design-tokens.md` `references/components.md` |
+   | 加动画版 / 改动效 | 本文§v4 核心契约 | `references/anim-v4.md` |
    | **改已建站点的图 / 数字** | 本文§验证门 + §图版生命周期 | `references/figure-pipeline.md` |
    | 用户明确要求审计站点 / 图体检 | | `references/site-audit.md`（A0–A9 唯一判据源；普通改图/改站不自动触发） |
 
    **凡是"改图"，第一动作 = 跑生成器 `--out` 到临时目录 + 与线上 `cmp`，不是手改 SVG。**
 1. 任何网页/UI/HTML 报告任务默认采用本画风，除非用户明确要求其他风格；动手前一句话说明将采用蓝图工程风。
-2. 截图验收是可选项：完成后先问用户"要不要截图验收？"，要才走流程（流程细节见 `references/components.md` 末节：单弹窗 HTML 查看器模式，禁 `Invoke-Item`）。
+2. Codex/ChatGPT 可直接查看渲染结果，自主判断是否需要截图。仅在用户要求或截图有助于说明结果时交付截图。
 3. **编码红线**：批量读写 HTML/MD 必须显式 UTF-8 无 BOM（read/edit 文件工具或 `[System.IO.File]`）；改完自查无乱码。
 4. 写文件一律 LF（`newline=""`），禁裸 `Path.write_text`（Windows 会整文件 CRLF → "status M 但 diff 空"假改动）。
 
@@ -40,13 +40,15 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
 ## 内容原则（用户明确偏好）
 
-简介不堆长文（"简介内容太多太多了"）；镜像 TOC 的列表卡墙无增量信息（用户否决过）；变更记录展示层一句话结论、细节折叠置底、时间倒序。
+简介只交代读者要解决的问题。首页按主题组织目录，避免重复堆放相同的入口。
+
+**历史注记默认折叠**。现行结论、适用版本、限制、未决问题和读图必需的解释始终可见。旧版差异、已废弃的规划、修复过程与核对依据按主题合并到一个原生 `<details>`，默认不写 `open`，用 `<summary>` 写清版本或时段和主题。局部注记紧跟对应内容，整页变更记录放末尾，最新在前。只有一句必要说明就直接写在正文。示例见 `references/components.md`。
 
 **网站图注与图内说明**：默认只保留标题、必要口径/来源和一条关键解释。删掉正文已经说明的内容、过程日志、低价值元数据和重复图例。单位、时间或版本、范围、现役/提案、假设、异常和读图所需解释必须保留。内容确实复杂时可以多写几句，以读者能正确理解为准，不为追求短而删掉必要解释。
 
 ## 动画/静态双版 SVG 架构（v4，team-share 全仓库强制）
 
-**文件契约**：每图三层——`images/svg/<name>.svg`（静态=事实源）+ `images/anim/<name>.svg`（动画版，HTML 只引用它，带 `?v=`）+ `images/png/<name>.png`（位图，可缺）+ `anim/make_anim_<name>.py`（生成脚本）。三个目录都是**当前生效版的全集**（2026-11-30 ymzhu 拍板，见 §图版生命周期 1–3）。运行时切换契约（零重载、`aspect-ratio` 锁位、重播同 src 重赋值）与动效质量标准（≥2 类稳态可见动效、四族持续层、入场先容器→内容→箭头）详见 `references/anim-v4.md`。
+**文件契约**：每图三层——`images/svg/<name>.svg`（静态=事实源）+ `images/anim/<name>.svg`（动画版，HTML 只引用它，带 `?v=`）+ `images/png/<name>.png`（位图，可缺）+ `images/tools/make_anim_<name>.py`（生成脚本）。三个目录都是**当前生效版的全集**（2026-11-30 ymzhu 拍板，见 §图版生命周期 1–3）。运行时切换契约（零重载、`aspect-ratio` 锁位、重播同 src 重赋值）与动效质量标准（≥2 类稳态可见动效、四族持续层、入场先容器→内容→箭头）详见 `references/anim-v4.md`。
 
 ## 验证门（Codex 自主检查，按改动相关性取用）
 
@@ -54,7 +56,7 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
 1. **成对完整性**：每个 `anim/*.svg` 存在同名静态版（脚本扫描，禁 404）。
 2. **切换零位移**：切换前后各图 `getBoundingClientRect` 一致。
-3. **稳态可辨**：稳态帧动效痕迹肉眼可指认，截图交用户验收。
+3. **稳态可辨**：稳态帧动效清晰可辨，检查时避开一次性入场。
 4. **生成物零漂移**：XML 合法 + `<text>` 多重集与静态版一致 + 生成器重跑字节一致。
 5. **门不许说谎**：自检脚本必须——注入真实错误→红；空输入/空集→FAIL（`all(())` 恒真是假绿）；扫描类打印"扫了 N 个"，N=0 判红；判定文本与退出码同源。
 6. **图内数字与正文同一事实源**：图里每个数在生成器输入里指名；同一量只允许一种表示；**组成图断言 Σ片 == 中心值**，百分比分母 == 中心值。
@@ -63,7 +65,7 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
 ## 新站搭建（站点 = 固定模块组装，强约束）
 
-完整流程（触发读取链、核心框架定死、站点模块清单、内容即模块、强约束声明）在 `references/sitebuild.md`——骨架唯一来源 `site-template/`，固定文件逐字禁改，模型只填内容槽。交付门 checklist：目录契约齐 / fx.js·fx.css md5 与他站一致 / 相关验证门通过 / 根导航登记 + file:// 与构建预览正常。
+新建多页技术站、整站美化时按 `references/sitebuild.md` 组装 420b 首页、章节和共享组件。`site-template/` 提供通用目录与动效引擎，旧版导航和首页布局仅供维护老站。用户指定其他风格时按用户要求执行。
 
 ## 图版生命周期与归档标准（2026-11-04 用户拍板；6–9 为 2026-11-18 新增；1–3 于 2026-11-30 按 ymzhu 拍板改写）
 
@@ -93,4 +95,4 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 - ❌ 用户只说"作图/改数据"却写了站点、归档、`?v=`、索引（越界；结果对也算违规）；新数据到手不问"采纳哪几份 / 上不上站 / 标签怎么写"就动手；守卫里写死 `== 29` / `vals[14]=="36.66"` 这类字面量
 - ❌ `images/` 顶层堆图；`archive/<日期>/` 用归档动作日而非旧版内容日；`png/` 里的件落后于 `svg/` 当前版；为了"整理"把 archive 原件移走（archive 只增不改不删——要当前版就复制，不搬）
 
-<!-- ymzhu 2026-12-24 18:07 -->
+<!-- ymzhu 2026-12-24 19:18 -->

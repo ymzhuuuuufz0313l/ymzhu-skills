@@ -6,10 +6,10 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 
 | 你会怎么说 / 任务长什么样 | 走哪个 skill | 进去后第一件事 |
 |---|---|---|
-| 「做个网站 / 新站 / 加一个站点 / 用我喜欢的风格」 | `blueprint-ui-style` | 读 §新站搭建强制流程 §0 强制读取链，复制 `site-template/` |
-| 「改一下站点 / 页面美化 / 改组件」 | `blueprint-ui-style` | 读 §使用规则 0.5 路由表 → §设计系统 + §站点组件模板 |
+| 「做个网站 / 新站 / 加一个站点 / 用我喜欢的风格」 | `blueprint-ui-style` | 按 `blueprint-ui-style/references/sitebuild.md` 复用 420b 首页标题、分组导航与整体架构页正文 |
+| 「改一下站点 / 页面美化 / 改组件」 | `blueprint-ui-style` | 读 §内容原则和 `blueprint-ui-style/references/components.md`，历史注记默认折叠，必要解释可见 |
 | 「目录整理 / 新开工程建目录骨架 / 这个放哪 / 落位 / 根目录白名单」 | `project-control` | 新工程直接跑 `scripts/pc.py init`；老工程先盘点事实、出旧→新映射表给用户确认再动 |
-| 「加动画版 / 动效 / 静动双版」 | `blueprint-ui-style` | 读 v4 架构章 1→4 + `anim/MOTION_KIT.md` |
+| 「加动画版 / 动效 / 静动双版」 | `blueprint-ui-style` | 读 v4 架构章与站内 `images/anim/MOTION_KIT.md`（旧版在 `anim/`） |
 | 「改图 / 重生成图 / 图里数字不对 / 图跟正文不一致 / 环形图加起来不对 / 归档旧图」 | `blueprint-ui-style` | 跑生成器 `--out` 与线上 `cmp`，别先手改 SVG；数字核对用 `references/figure-pipeline.md` |
 | 「用户明确要求审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 `references/site-audit.md`，A0–A9 逐项；普通改图/改站由 Codex 自主检查，不自动生成审查报告 |
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
@@ -20,7 +20,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | **「SVG PNG 都要 / 出 PNG / 位图 / 表格图 PNG」**（不论图型） | `pil-table-render` **必加载**（可叠加 `blueprint-ui-style`） | **表格 / 条形 / 环形图等** PNG 渲染方法只认 pil-table-render：`G.S=4` 超采样，禁 rsvg 直出；两 skill 无交叉指针，漏载即糊图（11-30 / 12-02 两次事故）。**例外**：Visio 工程图模板（`visio-eng-diagram`）的 PNG 预览是 Pillow 2x 同源直出，**不适用 `G.S=4`**，`pil-table-render` 只作通用可读性底线 |
 | **「画时序图 / 逻辑时序图 / 波形图 / 流程图 / 设计思路图 / 工程流程图 / Visio 可编辑工程图（vsdx）/ xlsx 图文册」** | `visio-eng-diagram`（**时序图、流程图默认模板**；PNG 预览按本模板 **Pillow 2x 同源直出**，**不适用 `G.S=4`**，`pil-table-render` 只作通用可读性底线） | 读 §定位与路由 + §标准流程：`assets/` 核心库与骨架复制到条目 `gen/`、seed 放条目 `assets/`，改 build 脚本 → 跑 vsdx+png（+xlsx）→ `verify.py` ALL PASS → `read_image` 目检中文无豆腐块/无重叠越界；上站另按 §上站规则（布局与落位由站点线定）。注意：已验证样本仅时序图/设计思路·流程图；**架构图不默认用本模板**；用户明确要求 Visio/vsdx 交付架构图时须注明试作 `03.420b验证架构图_Visio新模板试作` 不如 fireworks（2026-12-21 裁定），或建议改用 fireworks |
 | 「架构图 / 系统架构图 / 模块结构图 / 模块框图 / 功能框图 / 数据通路·通道架构 / 要 SVG 或网页内嵌或动画的图 / 不要 Visio / 状态机图 / 数据流图 / UML / ER / 网络拓扑 / 时间线 / 寄存器图 / 地址映射图 / 复位域图 / 时钟域图等通用技术示意图 / 非工程语境的泛称「流程图」」 | `fireworks-tech-graph`（**架构图默认**） | 架构图（系统架构、模块结构/框图、功能框图、数据通路/通道架构等）默认走 fireworks（2026-12-21 ymzhu 看过 Visio 试作后裁定：架构图 fireworks 效果更好）；时序图/流程图工程交付默认改走 `visio-eng-diagram`；要 SVG/网页内嵌/动画或不要 Visio 时也走 fireworks；状态机图/数据流图/UML/ER/拓扑/时间线/寄存器图/地址映射图与非工程语境的泛称「流程图」仍走它；站点内嵌/动效 SVG 仍归 `blueprint-ui-style`；只说时序图/流程图但上下文是站点动效/SVG、或拿不准要不要 Visio 时先问一句；复位域图/时钟域图/状态机图/UML/ER/拓扑等通用技术示意图一律归 fireworks，不用 visio-eng-diagram |
-| 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
+| 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 按页面类型选择发布流程，按改动自主检查 |
 
 > 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。Codex/ChatGPT 执行图或站点任务时，技能不再强制独立审查、A0–A9 全量审计或审查报告，由执行者按风险自主检查；用户明确要求审查时除外。
 
@@ -86,4 +86,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-24 18:07 -->
+<!-- ymzhu 2026-12-24 19:18 -->

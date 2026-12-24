@@ -1,6 +1,6 @@
 # 设计系统 Tokens（配色/字体/标志性组件）
 
-> 2026-11-18 从 SKILL.md 原文整体迁出（内容未改，仅落位）。本文件是被指向的参考，不读不违规、只做得不够精细。
+> 420b 首页与「整体架构」是首选视觉参考。布局及交互见同目录 `components.md`。
 
 ## 设计系统（Design Tokens）
 
@@ -24,18 +24,15 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 ```
 
-- **展示标题**：`"Noto Serif SC", serif`，900 粗，大字号 clamp(34px, 5.2vw, 56px)
-- **标签/数字/代码**：`"IBM Plex Mono", monospace`（kicker 加 `letter-spacing: 0.2em` 大写）
+- **展示标题**：`"Noto Serif SC", serif`，900 粗，大字号 clamp(36px, 4.1vw, 56px)
+- **标签/数字/代码**：`"IBM Plex Mono", monospace`（kicker 加 `letter-spacing: .09em`）
 - **正文**：系统 CJK 栈（PingFang SC / Microsoft YaHei）
 
-### 标志性组件
+### 首页与章节
 
-1. **深色蓝图 hero**：墨蓝渐变底 + 细网格纹理（`repeating-linear-gradient` 56px 网格 + 琥珀径向光晕）；琥珀 kicker（短横线 + 大写 mono）；超大衬线标题（关键词用琥珀色 `.thin`）；一句话导语；mono meta 行（AUTHOR/SPAN/ARCHIVE）；右上角超大版本号水印（如 `0903v1`）。
-2. **LATEST 悬浮卡片**：`margin-top: -58px` 压在 hero 下缘；左 4px 琥珀边；版本 badge（chip 底 mono）；只列当前版本 1-3 条要点 + 「全部演进 →」链接。
-3. **统计条**：4 格白卡，mono 大数字 + muted 小标签。
-4. **hero 提示胶囊**：琥珀描边 + 10% 琥珀底，放首屏关键引导语（⭐ 推荐阅读顺序等）。
-5. **章节卡片**：mono 编号（01/02…）+ 粗标题 + muted 描述；hover 上浮 3px + 左侧琥珀条淡入 + 琥珀边框。
-6. **节标题**：mono 小字大写 + `::after` 延伸细线。
-7. **代码 chip**：`--chip` 底 + 琥珀文字 + IBM Plex Mono。
+- **首页标题**　墨蓝渐变叠细网格。标题前的型号或关键词用 `.thin`、IBM Plex Mono 600、琥珀 `#f0a137`，主标题用暖白 `#fffdf7`、Noto Serif SC 900、行高 1.32。上方一行等宽小字只放有用的项目、版本、日期。
+- **页面宽度**　`.shell` 最宽 1180px，桌面左右边距 `clamp(20px, 5.5vw, 86px)`。顶部导航桌面高 66px，窄屏 58px。目录与图解区宽度比约 1.68∶1。
+- **正文**　暖纸底，章节标题 `clamp(31px, 3.1vw, 44px)`，二级标题 `clamp(23px, 2.1vw, 29px)`，前置细横线。导语 17px 次色，正文 16px、行高 1.93，段落最长 46em。图表使用浅色面板和细边线，链接深青 `#0e7490`，深色下沿用原站变量。
+- **重点信息**　真实关键指标用一条横向统计栏，数字用等宽字，短标签写明分母和范围。正文中的必要术语沿用 `--chip`。避免反复使用大面积高亮和同级卡片。
 
-<!-- ymzhu 2026-11-18 14:30 -->
+<!-- ymzhu 2026-12-24 19:14 -->
