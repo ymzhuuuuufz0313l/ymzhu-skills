@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1212" height="1178" viewBox="0 0 1212 1178" role="img" aria-labelledby="title desc">
+<title id="title">DEMO   /   逻辑时钟树</title>
+<desc id="desc">虚构示例。接收分频、门控和测试复用。R 与 G 表示有直接 setup 和 hold 约束，感叹号表示有缺项。</desc>
+<rect x="0" y="0" width="1212" height="1178" fill="#FFFFFF"/>
+<text x="35" y="43" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="34" font-weight="700" dominant-baseline="central" text-anchor="start">DEMO   /   逻辑时钟树</text>
+<text x="1174" y="42" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="end">示例数据    ·    FUNC + TEST</text>
+<rect x="36" y="82" width="32" height="30" fill="#02665F"/>
+<text x="52" y="97" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="81" y="97" fill="#02665F" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="start">7 个主时钟已覆盖</text>
+<rect x="307" y="82" width="32" height="30" fill="#1C549B"/>
+<text x="323" y="97" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="352" y="97" fill="#1C549B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="start">5 个派生时钟已覆盖</text>
+<rect x="598" y="82" width="32" height="30" fill="#914607"/>
+<text x="614" y="97" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">!</text>
+<text x="643" y="97" fill="#914607" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="start">3 个直接约束不全</text>
+<text x="1174" y="97" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">钟名下方标注有时序引脚的模式</text>
+<g id="band-1">
+<rect x="28" y="136" width="1156" height="49" fill="#F1F6F9"/>
+<rect x="28" y="136" width="55" height="49" fill="#02665F"/>
+<text x="55" y="160" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">01</text>
+<text x="101" y="160" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">接收与分频</text>
+<text x="1166" y="160" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">D 端取参考信号，CK 端在 PHY_CLK 负沿采样</text>
+<g id="clock-1" data-clock="REF_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="47" y="271.0" width="152" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="47" y="271.0" width="35" height="42" fill="#02665F"/>
+<text x="64" y="292.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="93" y="292.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">REF_CLK</text>
+</g>
+<polyline points="199.00,292.00 223.00,292.00 223.00,318.00 270.00,318.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-2" data-clock="PHY_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="47" y="377.0" width="152" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="47" y="377.0" width="35" height="42" fill="#02665F"/>
+<text x="64" y="398.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="93" y="398.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PHY_CLK</text>
+</g>
+<polyline points="199.00,398.00 243.00,398.00 243.00,373.00 258.00,373.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="270" y="290.0" width="94" height="110" fill="#EAF2FF" stroke="#15334B" stroke-width="2"/>
+<text x="286" y="318.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">D</text>
+<text x="347" y="345.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">Q</text>
+<text x="305" y="345.0" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" dominant-baseline="central" text-anchor="middle">FF</text>
+<polyline points="270.00,363.00 283.00,373.00 270.00,383.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="264" cy="373.0" r="6" fill="#FFFFFF" stroke="#15334B" stroke-width="2"/>
+<text x="317" y="273.0" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">DIV2_NEG</text>
+<polyline points="364.00,345.00 369.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="369.00,345.00 409.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-3" data-clock="PHY_DIV2" data-master="PHY_CLK" data-direct="2" data-seq="11" data-transform="edges(2 4 6)">
+<rect x="409" y="324.0" width="165" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.5"/>
+<rect x="409" y="324.0" width="35" height="42" fill="#1C549B"/>
+<text x="426" y="345.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="455" y="345.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PHY_DIV2</text>
+</g>
+<text x="491.5" y="379.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FUNC + TEST</text>
+<polyline points="574.00,345.00 614.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="614.00,325.00 656.00,345.00 614.00,365.00 614.00,325.00" fill="#EAF2FF" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="635.0" y="312.0" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">BUF</text>
+<polyline points="656.00,345.00 696.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="696.00,249.00 696.00,441.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="696.00,249.00 736.00,249.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="736.0" y="228.0" width="134" height="42" fill="#EAF2FF" stroke="#15334B" stroke-width="1.8"/>
+<text x="803.0" y="249.0" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">÷1.5</text>
+<text x="803.0" y="283.0" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="middle">{1 3 4}</text>
+<polyline points="870.00,249.00 910.00,249.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-4" data-clock="PIX_MAIN" data-master="PHY_DIV2" data-direct="2" data-seq="11" data-transform="edges(1 3 4)">
+<rect x="910" y="228.0" width="165" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.5"/>
+<rect x="910" y="228.0" width="35" height="42" fill="#1C549B"/>
+<text x="927" y="249.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="956" y="249.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PIX_MAIN</text>
+</g>
+<text x="992.5" y="283.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FUNC + TEST</text>
+<polyline points="1075.00,249.00 1115.00,249.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1115.00,233.00 1152.00,233.00 1163.00,249.00 1152.00,265.00 1115.00,265.00 1115.00,233.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1135.0" y="249.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">A</text>
+<polyline points="696.00,345.00 736.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="736.0" y="324.0" width="134" height="42" fill="#EAF2FF" stroke="#15334B" stroke-width="1.8"/>
+<text x="803.0" y="345.0" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">÷1.5 ADJ</text>
+<text x="803.0" y="379.0" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" dominant-baseline="central" text-anchor="middle">{2 4 5}</text>
+<polyline points="870.00,345.00 910.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-5" data-clock="PIX_ADJ" data-master="PHY_DIV2" data-direct="0" data-seq="10" data-transform="edges(2 4 5)">
+<rect x="910" y="324.0" width="165" height="42" fill="#FFF2D9" stroke="#914607" stroke-width="1.5"/>
+<rect x="910" y="324.0" width="35" height="42" fill="#914607" class="mark"/>
+<text x="927" y="345.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">!</text>
+<text x="956" y="345.0" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PIX_ADJ</text>
+</g>
+<text x="992.5" y="379.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FUNC</text>
+<polyline points="1075.00,345.00 1115.00,345.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1115.00,329.00 1152.00,329.00 1163.00,345.00 1152.00,361.00 1115.00,361.00 1115.00,329.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1135.0" y="345.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">B</text>
+<polyline points="696.00,441.00 736.00,441.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="736.0" y="420.0" width="134" height="42" fill="#EAF2FF" stroke="#15334B" stroke-width="1.8"/>
+<text x="803.0" y="441.0" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">÷2</text>
+<polyline points="870.00,441.00 910.00,441.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-6" data-clock="SCAN_DIV" data-master="PHY_DIV2" data-direct="2" data-seq="01" data-transform="div(2)">
+<rect x="910" y="420.0" width="165" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.5"/>
+<rect x="910" y="420.0" width="35" height="42" fill="#1C549B"/>
+<text x="927" y="441.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="956" y="441.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">SCAN_DIV</text>
+</g>
+<text x="992.5" y="475.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">TEST</text>
+<polyline points="1075.00,441.00 1115.00,441.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="1115.00,425.00 1152.00,425.00 1163.00,441.00 1152.00,457.00 1115.00,457.00 1115.00,425.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1135.0" y="441.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">C</text>
+<circle cx="696" cy="345.0" r="4.6" fill="#15334B" stroke="#15334B" stroke-width="2"/>
+</g>
+<g id="band-2">
+<rect x="28" y="507" width="1156" height="49" fill="#F1F6F9"/>
+<rect x="28" y="507" width="55" height="49" fill="#02665F"/>
+<text x="55" y="531" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">02</text>
+<text x="101" y="531" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">写时钟与测试选择</text>
+<text x="1166" y="531" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">WR_MUX/O   ·   同一引脚用 -add 保留两个时钟对象</text>
+<polyline points="47.00,611.00 84.00,611.00 95.00,627.00 84.00,643.00 47.00,643.00 47.00,611.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="67.0" y="627.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">A</text>
+<polyline points="95.00,627.00 135.00,627.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="135.00,627.00 171.50,627.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="265.50,627.00 302.00,627.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="171.5" y="604.0" width="94" height="46" fill="#E5F5F0" stroke="#02665F" stroke-width="1.8"/>
+<text x="218.5" y="627.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">ICG</text>
+<polyline points="218.50,650.00 218.50,659.00" fill="none" stroke="#AF392B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="218.5" y="670.0" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">PIX_EN | BYPASS</text>
+<polyline points="302.00,627.00 356.00,627.00 356.00,658.00 416.00,658.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-7" data-clock="CFG_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="47" y="716.0" width="152" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="47" y="716.0" width="35" height="42" fill="#02665F"/>
+<text x="64" y="737.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="93" y="737.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">CFG_CLK</text>
+</g>
+<polyline points="199.00,737.00 239.00,737.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="239.00,737.00 256.00,737.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="315.00,737.00 332.00,737.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="256.00,713.00 291.00,713.00 293.35,713.12 295.68,713.46 297.97,714.03 300.18,714.83 302.31,715.83 304.33,717.04 306.23,718.45 307.97,720.03 309.55,721.77 310.96,723.67 312.17,725.69 313.17,727.82 313.97,730.03 314.54,732.32 314.88,734.65 315.00,737.00 314.88,739.35 314.54,741.68 313.97,743.97 313.17,746.18 312.17,748.31 310.96,750.33 309.55,752.23 307.97,753.97 306.23,755.55 304.33,756.96 302.31,758.17 300.18,759.17 297.97,759.97 295.68,760.54 293.35,760.88 291.00,761.00 256.00,761.00 256.00,713.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="285.50,760.00 285.50,769.00" fill="none" stroke="#AF392B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="285.5" y="780.0" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">WRITE_EN</text>
+<polyline points="332.00,737.00 376.00,737.00 376.00,706.00 416.00,706.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="416.00,640.00 484.00,655.00 484.00,709.00 416.00,724.00 416.00,640.00" fill="#E5F5F0" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="430" y="658.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">0</text>
+<text x="430" y="706.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">1</text>
+<text x="453.0" y="682.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">MUX</text>
+<polyline points="450.00,717.00 450.00,734.00" fill="none" stroke="#AF392B" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="450" y="749.0" fill="#AF392B" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">TEST_SEL</text>
+<polyline points="484.00,682.00 502.00,682.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="502.00,682.00 542.00,682.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="542.00,634.00 542.00,730.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="542.00,634.00 582.00,634.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-8" data-clock="WR_FUNC" data-master="PIX_MAIN" data-direct="0" data-seq="10" data-transform="div(1)">
+<rect x="582" y="613.0" width="248" height="42" fill="#FFF2D9" stroke="#914607" stroke-width="1.5"/>
+<rect x="582" y="613.0" width="35" height="42" fill="#914607" class="mark"/>
+<text x="599" y="634.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">!</text>
+<text x="628" y="634.0" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">WR_FUNC</text>
+</g>
+<text x="706.0" y="668.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FUNC  ·  0 端</text>
+<polyline points="542.00,730.00 582.00,730.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-9" data-clock="WR_TEST" data-master="CFG_CLK" data-direct="1" data-seq="01" data-transform="div(1)">
+<rect x="582" y="709.0" width="248" height="42" fill="#FFF2D9" stroke="#914607" stroke-width="1.5"/>
+<rect x="582" y="709.0" width="35" height="42" fill="#914607" class="mark"/>
+<text x="599" y="730.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">!</text>
+<text x="628" y="730.0" fill="#914607" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">WR_TEST</text>
+</g>
+<text x="706.0" y="764.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">TEST  ·  缺 hold  ·  1 端</text>
+<circle cx="542" cy="682.0" r="4.6" fill="#15334B" stroke="#15334B" stroke-width="2"/>
+</g>
+<g id="band-3">
+<rect x="28" y="810" width="1156" height="49" fill="#F1F6F9"/>
+<rect x="28" y="810" width="55" height="49" fill="#02665F"/>
+<text x="55" y="834" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">03</text>
+<text x="101" y="834" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">反相与慢速测试支路</text>
+<text x="1166" y="834" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">同名端口跨区相连</text>
+<polyline points="47.00,907.00 84.00,907.00 95.00,923.00 84.00,939.00 47.00,939.00 47.00,907.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="67.0" y="923.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">B</text>
+<polyline points="95.00,923.00 135.00,923.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<polyline points="135.00,903.00 177.00,923.00 135.00,943.00 135.00,903.00" fill="#EAF2FF" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="183.0" cy="923.0" r="6" fill="#FFFFFF" stroke="#15334B" stroke-width="2"/>
+<text x="162.0" y="890.0" fill="#47637A" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" dominant-baseline="central" text-anchor="middle">INV</text>
+<polyline points="189.00,923.00 229.00,923.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-10" data-clock="PIX_INV" data-master="PIX_ADJ" data-direct="2" data-seq="10" data-transform="invert">
+<rect x="229" y="902.0" width="152" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.5"/>
+<rect x="229" y="902.0" width="35" height="42" fill="#1C549B"/>
+<text x="246" y="923.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="275" y="923.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">PIX_INV</text>
+</g>
+<text x="305.0" y="957.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">FUNC</text>
+<polyline points="575.00,885.00 575.00,961.00" fill="none" stroke="#B7CBD6" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="769.00,907.00 806.00,907.00 817.00,923.00 806.00,939.00 769.00,939.00 769.00,907.00" fill="#FFFFFF" stroke="#1C549B" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="789.0" y="923.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" dominant-baseline="central" text-anchor="middle">C</text>
+<polyline points="817.00,923.00 857.00,923.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<rect x="857.0" y="902.0" width="90" height="42" fill="#EAF2FF" stroke="#15334B" stroke-width="1.8"/>
+<text x="902.0" y="923.0" fill="#15334B" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" dominant-baseline="central" text-anchor="middle">÷2</text>
+<polyline points="947.00,923.00 987.00,923.00" fill="none" stroke="#15334B" stroke-width="2.4" stroke-linejoin="round" class="trace"/>
+<g id="clock-11" data-clock="SLOW_TEST" data-master="SCAN_DIV" data-direct="2" data-seq="01" data-transform="div(2)">
+<rect x="987.0" y="902.0" width="178" height="42" fill="#EAF2FF" stroke="#1C549B" stroke-width="1.5"/>
+<rect x="987.0" y="902.0" width="35" height="42" fill="#1C549B"/>
+<text x="1004.0" y="923.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">G</text>
+<text x="1033.0" y="923.0" fill="#1C549B" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">SLOW_TEST</text>
+</g>
+<text x="1076.0" y="957.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">TEST</text>
+</g>
+<g id="band-4">
+<rect x="28" y="989" width="1156" height="49" fill="#F1F6F9"/>
+<rect x="28" y="989" width="55" height="49" fill="#02665F"/>
+<text x="55" y="1013" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" dominant-baseline="central" text-anchor="middle">04</text>
+<text x="101" y="1013" fill="#15334B" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="start">其余主时钟</text>
+<text x="1166" y="1013" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="18" font-weight="400" dominant-baseline="central" text-anchor="end">示例仅用于演示画法，未运行 STA</text>
+<g id="clock-12" data-clock="OSC_IN" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="47" y="1081.0" width="139" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="47" y="1081.0" width="35" height="42" fill="#02665F"/>
+<text x="64" y="1102.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="93" y="1102.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">OSC_IN</text>
+</g>
+<text x="116.5" y="1136.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">外部振荡器</text>
+<g id="clock-13" data-clock="WAKE_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="343.0" y="1081.0" width="165" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="343.0" y="1081.0" width="35" height="42" fill="#02665F"/>
+<text x="360.0" y="1102.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="389.0" y="1102.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">WAKE_CLK</text>
+</g>
+<text x="425.5" y="1136.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">唤醒输入</text>
+<g id="clock-14" data-clock="CTRL_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="665.0" y="1081.0" width="165" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="665.0" y="1081.0" width="35" height="42" fill="#02665F"/>
+<text x="682.0" y="1102.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="711.0" y="1102.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">CTRL_CLK</text>
+</g>
+<text x="747.5" y="1136.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">控制接口</text>
+<g id="clock-15" data-clock="TIMER_CLK" data-master="" data-direct="2" data-seq="" data-transform="">
+<rect x="987.0" y="1081.0" width="178" height="42" fill="#E5F5F0" stroke="#02665F" stroke-width="1.5"/>
+<rect x="987.0" y="1081.0" width="35" height="42" fill="#02665F"/>
+<text x="1004.0" y="1102.0" fill="#FFFFFF" font-family="Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700" dominant-baseline="central" text-anchor="middle">R</text>
+<text x="1033.0" y="1102.0" fill="#02665F" font-family="Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" dominant-baseline="central" text-anchor="start">TIMER_CLK</text>
+</g>
+<text x="1076.0" y="1136.0" fill="#47637A" font-family="'Microsoft YaHei', 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" dominant-baseline="central" text-anchor="middle">定时器输入</text>
+</g>
+</svg>
+<!-- ymzhu 2026-12-24 19:15 -->

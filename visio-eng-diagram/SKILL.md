@@ -1,20 +1,29 @@
 ---
 name: visio-eng-diagram
-description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后收窄）——仅时序图（逻辑时序图、波形图）与流程图（设计思路图、工程流程图）默认用本模板，产出 Visio 原生可编辑 .vsdx + Pillow 2x 同源 PNG 预览（模板认可口径，不适用 G.S=4），可配 xlsx 图文册。已验证样本为时序图与设计思路/流程图两类；面板图（一格 = 门级小电路 + 对应波形）2026-12-22 新增，样例待用户验收。架构图（系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等）不默认用本模板，默认归 `fireworks-tech-graph`（2026-12-21 用户看过 420b 验证架构图 Visio 试作后裁定：架构图 fireworks 效果更好）；状态机图、数据流图、UML、ER、网络拓扑、时间线、寄存器图/地址映射图等也归 fireworks。触发词：时序图、逻辑时序图、波形图、面板图、门级加波形、电路加波形、流程图、设计思路图、工程流程图、Visio、vsdx、可编辑工程图、xlsx 图文册、PNG 预览。站点内嵌/动效 SVG 与页面归 `blueprint-ui-style`。
+description: 时序图、逻辑波形图、设计思路图和工程流程图的默认模板，支持门级电路加波形的面板图、逻辑时钟树、分频和门控支路、派生时钟、clock tree 与 uncertainty 约束覆盖图。输出原生可编辑 Visio（vsdx）和 Pillow 2x 同源 PNG，可配 xlsx 图文册。逻辑时钟树另有 JSON 自动排版和静动 SVG。系统架构、模块框图、数据通路、UML、网络拓扑等默认由 fireworks-tech-graph 处理。站点页面和发布由 blueprint-ui-style 处理。
 ---
 
-# Visio 工程图交付模板（visio-eng-diagram）—— 时序图 / 流程图默认，面板图可选
+# Visio 工程图交付模板（visio-eng-diagram）—— 时序图、流程图、逻辑时钟树与面板图
 
 > **来源**：2026-12-18 NG Unlock 方案的时序图 / 设计思路图解（`E:\project\HK1V11\内部分享\20261218\09.NG解锁新方案_设计思路图解\`，同款 `08.NG解锁旧方案_设计思路图解\`）用户很满意。**2026-12-21 ymzhu 拍板**：以后时序图、流程图按这个新模板做，沉淀为独立 skill。**同日 ymzhu 看过 420b 验证架构图的 Visio 试作（`E:\project\HK1V11\内部分享\20261221\03.420b验证架构图_Visio新模板试作`，`arch_*.vsdx/png`、gen/reports）后修正口径**：试作架构图不如 fireworks，架构图仍默认用 `fireworks-tech-graph`；本模板收窄为只默认承接时序图与流程图。
 
+## 逻辑时钟树（2026-12-24）
+
+画主时钟、派生关系、分频支路、门控、复用或 uncertainty 覆盖时，优先看 [时钟树脚本与完整示例](references/clock-tree.md)。这是用户认可的 HV2M23 逻辑时钟树画法。时钟域架构图、CDC 拓扑和物理 CTS 布局仍按其各自用途选图。
+
+- 在本目录运行 `python assets/skeletons/build_clock_tree.py --office` 即可出示例。换项目时传入 JSON 文件。仅需静态与动效 SVG 时省略 `--office`。
+- 有时钟清单即可自动画 master 树。拿到 RTL 依据后，在 `bands` 中补充 FF、MUX、ICG、AND、分支和同名跨区端口。两种方式都不需要指定坐标。
+- 青色 R、蓝色 G 表示主时钟、派生时钟的直接 setup 和 hold 已覆盖。琥珀色 ! 表示有缺项，灰色 ? 表示尚未核实。单独核对时序引脚模式、路径实际扣减和例外。
+- 这条专用流程使用 `clock_tree.py` 和 `clock_tree_office.py`，可直接运行，不依赖下文的 ngstyle 或 drawing 骨架。建站、更新页面或发布仍按站点流程处理。
+
 ## 定位与路由（先看）
 
-- **本 skill = 时序图 / 流程图的默认模板**：一张图原生落在 Visio（`.vsdx`，每个标签/卡片/波形都是真实可编辑形状），同一套坐标同时用 Pillow 直出 2x PNG 预览；适合内部分享条目、评审、邮件配图、设计说明配图。**不默认承接架构类图**（见下）。
+- **本 skill 提供时序图、流程图默认模板及逻辑时钟树专用模板**：一张图原生落在 Visio（`.vsdx`，每个标签/卡片/波形都是真实可编辑形状），同一套坐标同时用 Pillow 直出 2x PNG 预览；适合内部分享条目、评审、邮件配图、设计说明配图。**不默认承接架构类图**（见下）。
 - **已验证（有用户认可的 08/09 样本）**：
   - **时序图（逻辑时序图）**：Panel A/B 分带、信号行、阶段底带、六边形帧片/总线片段、阶跃波形、条件沿红圈编号 + 脚注说明。样本：`09.../new_timing.vsdx/.png`，骨架 `assets/skeletons/build_timing.py`。
   - **设计思路图 / 工程流程图**：编号分区带（①②③…）、分类着色卡片、箭头、虚线"已删除 / 反事实"框、图例与脚注。样本：`09.../new_flow.vsdx/.png`，骨架 `assets/skeletons/build_flow.py`。
 - **面板图（2026-12-22 新增，样例待 ymzhu 验收）**：一格 = 上半格门级小电路 + 下半格对应波形，等大面板按 3 列 × N 行排满一页；标题只写「项目 / 模式 / 主题」+ 一行条件，脚注 ≤4 行，信息画在图里（ymzhu 看过 Excel_Scripts「Pix Clock Out」页后的要求：「下面的废话少，信息都在图里面；标题的废话也少」）。样本：`内部分享/20261222/02.1V11时钟结构图解/clock_panels.vsdx/.png`（独立审查 PASS；ymzhu 看过初版后指出波形行贴合，v2 已修行距），工具包 `assets/panel_kit.py`，骨架 `assets/skeletons/build_panels.py`。
-- **不默认承接架构类图（归 `fireworks-tech-graph`）**：架构图——系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等——**默认不要用本模板画，一律走 `fireworks-tech-graph`**。本模板只在时序图与流程图两类上有已验收样本（08/09）；系统架构未验证，且 2026-12-21 的 Visio 试作（`03.420b验证架构图_Visio新模板试作`）被用户判定效果不如 fireworks，故架构类图不再作为本模板的默认方向。**例外**：用户**明确要求**用 Visio / 可编辑 `.vsdx` 形式交付某张架构图时，可试用本模板，但须在交付说明写明"试作 `03.420b验证架构图_Visio新模板试作` 显示效果不如 fireworks，用户 2026-12-21 裁定架构图默认 fireworks"，或建议改用 fireworks。
+- **不默认承接架构类图（归 `fireworks-tech-graph`）**：架构图——系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等——**默认不要用本模板画，一律走 `fireworks-tech-graph`**。本模板已有时序图、流程图及逻辑时钟树样本（08/09）；系统架构未验证，且 2026-12-21 的 Visio 试作（`03.420b验证架构图_Visio新模板试作`）被用户判定效果不如 fireworks，故架构类图不再作为本模板的默认方向。**例外**：用户**明确要求**用 Visio / 可编辑 `.vsdx` 形式交付某张架构图时，可试用本模板，但须在交付说明写明"试作 `03.420b验证架构图_Visio新模板试作` 显示效果不如 fireworks，用户 2026-12-21 裁定架构图默认 fireworks"，或建议改用 fireworks。
 - **架构图默认 `fireworks-tech-graph`**（2026-12-21 ymzhu 裁定：架构图 fireworks 效果更好）：系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等默认归它；状态机图、数据流图、UML、ER、网络拓扑、时间线、寄存器图/地址映射图等通用技术示意图，以及要 SVG / 网页内嵌 / 动画、或不要 Visio 的场景，也归它。
 - **`blueprint-ui-style`**：管站点页面与站内动效双版图（SVG 静态 + 动画）。新图如果要上网站，按本 skill §上站规则。
 - **`pil-table-render`**：表格图 / 条形图 / 环形图 / donut 仍归它。本模板的 PNG 预览由 Pillow 从同一 Visio 坐标按 **2x** 直出，是模板认可口径，**不适用 `G.S=4` /「像素=逻辑×4」**；`pil-table-render` 对本模板只作通用可读性底线（中文微软雅黑/英文 Arial、1:1 目检字形、禁 rsvg 直出重渲染），渲染倍率与同源方式按本 skill。
@@ -24,6 +33,7 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 
 | 文件 | 作用 | 要点 |
 |---|---|---|
+| `assets/clock_tree.py`、`assets/clock_tree_office.py` | 逻辑时钟树的自动布局和原生 Visio 导出 | [用法和预览](references/clock-tree.md) · [入口](assets/skeletons/build_clock_tree.py) · [JSON 示例](assets/skeletons/clock_tree.example.json) |
 | `assets/ngstyle.py` | 配色、字体度量、标签、基础图元（`poly/box/lane/arrow/wire/disc/cross`）、卡片、pill、标题行、页脚、`begin/finish` 输出 | 卡片是**直角矩形**（`box()` 实现，不是圆角）；**不含波形原语**。按文本是否含 CJK 自动选微软雅黑 `msyh/msyhbd` 或 Arial；`fit_size`/`card` 自动缩字防溢出；导入时 monkey-patch `drawing.label`，**必须先 `import ngstyle` 再 `import drawing`**，之后 `D.label` 才带中文字体 |
 | `assets/drawing.py` | 同一坐标写 Visio 原生页面 XML → `.vsdx`，同时 Pillow 2x 预览；底层 `group/rect/poly/label/wire/net/dot/inv/ff/mux/icg/header/save/begin/finish` 等原语 | `assets` 目录固定取 `Path(__file__).resolve().parents[1]/'assets'` → 任务里库放 `<条目>/gen/`，种子必须放 `<条目>/assets/visio_seed.vsdx`；`header()` 里硬编码了 `HK1V11 / `，非 HK1V11 项目要改；PNG 固定 2x（逻辑 W×H → 像素 2W×2H） |
 | `assets/visio_seed.vsdx` | Visio 种子模板（页 XML、字体表、主题等从它复制） | 复制到任务条目 `assets/`，不要只留在 skill 目录 |
@@ -35,11 +45,11 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 **只读参考（留在工作区，不必拷进 skill）**：
 
 - `E:\project\HK1V11\内部分享\20261218\09.NG解锁新方案_设计思路图解\gen\build_xlsx.py`（约 70KB）：3 sheet 图文册生成器（openpyxl + 内嵌 PNG + 表格式说明），需按新条目重写内容；同目录 `verify.py` 是该样本的自动自检（zip/XML/形状数/字体/PNG 尺寸/xlsx 内嵌图字节一致，177 项），换项目要重写 `EXPECT`/`PICS`/`PNG` 等期望表，不要直接跑。
-- 样本产物：同目录 `new_timing.png`、`new_flow.png`、`new_timing.vsdx`、`new_flow.vsdx`、`新方案图解.xlsx`、`readme.md`；旧方案 08 的 `gen/kit.py`、`gen_timing.py`、`gen_flow.py` 为同源前身。**已验收样本只有时序图与设计思路/流程图两类**，其余图型无样本。
+- 样本产物：同目录 `new_timing.png`、`new_flow.png`、`new_timing.vsdx`、`new_flow.vsdx`、`新方案图解.xlsx`、`readme.md`；旧方案 08 的 `gen/kit.py`、`gen_timing.py`、`gen_flow.py` 为同源前身。该目录是时序图和流程图的参考。逻辑时钟树见本库内置示例。
 - 出处：`E:\project\HK1V11\GITHUB\Excel_Scripts\src\drawing.py`（原生写 Visio 页面 XML 的手法和 `header/ff/mux/icg` 等原件），以及其上一级目录的指南 `E:\project\HK1V11\GITHUB\Excel_Scripts\Excel自动生成脚本编写指南.md`——**§5**（画可核对的时序图；在 Excel 内保留可编辑 Visio：原生与预览来自同一轮绘制）、**§6**（把验收写进脚本）。08 的 `drawing.py` 由它改造而来，09 在其上分出 `ngstyle.py` 风格层与 `build_*.py` 内容层。
 - `assets/` 复制说明：源文件里 `drawing.py`、`build_timing.py`、`build_flow.py` 原为 CRLF，入库时统一转为 UTF-8 LF，可运行性不变（已 AST 校验 + `import ngstyle` 通过）；`ngstyle.py`、`build_timing.py`、`build_flow.py` 保留原尾签 `# ymzhu 2026-12-18 17:30`，`drawing.py` 原件无尾签，入库时补 `# ymzhu 2026-12-21 17:40`。出处条目日期 2026-12-18。
 
-## 标准流程（按顺序，每步有完成判据）
+## 时序图、流程图与面板图的标准流程
 
 1. **读事实源，先列清单**。要画的每个信号名/位宽、模块、连线、条件、删除项都要有出处；逐条记 `文件:行号`，并标注口径：现役 RTL / 提案副本 / 建议电路（未实现）/ 已删除旧逻辑（反事实）/ 黑盒假设（待确认）。清单不完整不动笔；**不凭印象补信号**。
 2. **搭条目骨架**（生成器与产物同放内部分享条目，例如 `内部分享/<YYYYMMDD>/<NN.中文说明>/`，条目必带 `readme.md`）：
@@ -54,7 +64,7 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
    cp "$SK/assets/visio_seed.vsdx" "$ITEM/assets/"          # 必须在条目 assets/，不是 gen/assets/
    ```
    判据：`gen/` 有库 + 构建脚本，`assets/visio_seed.vsdx` 与 09 样本字节一致（sha256 `5f367b851e82510a…`）。
-3. **读骨架再改写**。只读需要的段（`grep -n '^def \|^# ----\|^# ====' gen/build_*.py`），不要整篇吞。保留骨架里的构图原语与分带结构，替换所有内容：文件头 docstring（英文）、`W/H`、`S.begin(title, desc, W, H)` 标题与右侧元信息、`S.footer(...)` 左数据来源/右免责声明、信号行/底带/帧片/卡片/条件沿/脚注、输出名 `S.finish('<name>', ROOT)`。`<name>` 自定（如 `timing`、`flow`、`new_timing`），不要机械沿用 NG 的 `new_*`。脚本注释/docstring 一律英文，图中中文才用中文。本模板默认只承接已验证的时序图（骨架 `assets/skeletons/build_timing.py`）与流程图（骨架 `assets/skeletons/build_flow.py`）两类；其它图型（含架构类，默认归 `fireworks-tech-graph`）若要 Visio 版，须用户明确要求且属试作，交付说明标"模板首次用于该图型（试作，待样例验证）"，不写成已验证。
+3. **读骨架再改写**。只读需要的段（`grep -n '^def \|^# ----\|^# ====' gen/build_*.py`），不要整篇吞。保留骨架里的构图原语与分带结构，替换所有内容：文件头 docstring（英文）、`W/H`、`S.begin(title, desc, W, H)` 标题与右侧元信息、`S.footer(...)` 左数据来源/右免责声明、信号行/底带/帧片/卡片/条件沿/脚注、输出名 `S.finish('<name>', ROOT)`。`<name>` 自定（如 `timing`、`flow`、`new_timing`），不要机械沿用 NG 的 `new_*`。脚本注释/docstring 一律英文，图中中文才用中文。传统骨架默认承接已验证的时序图（骨架 `assets/skeletons/build_timing.py`）与流程图（骨架 `assets/skeletons/build_flow.py`）两类；其它图型（含架构类，默认归 `fireworks-tech-graph`）若要 Visio 版，须用户明确要求且属试作，交付说明标"模板首次用于该图型（试作，待样例验证）"，不写成已验证。
 4. **跑生成**（在条目根目录执行，骨架自带 `os.chdir(ROOT)`）：`python gen/build_timing.py`、`python gen/build_flow.py`、`python gen/build_panels.py`。判据：退出码 0，打印 `wrote <name>.vsdx (... shapes) and <name>.png`，条目根出现 `<name>.vsdx` 与 `<name>.png`；`work/` 自动生成预览中间件。需要图文册时，仿 `build_xlsx.py` 写 `gen/build_xlsx.py`：3 个 sheet（总览 / 流程与接线 / 时序），图用本轮 PNG 内嵌，正文表格式要点均回指事实 `文件:行号`；判据：`python gen/build_xlsx.py` 退出码 0 且生成 `图文册.xlsx`。
 5. **自检 `verify.py`**。样本的 `verify.py` 是期望表驱动的（针对 NG 名字和文本），新条目复制后必须重写期望：VSDX zip 可读、页面 XML 可解析、形状数/页尺寸；字体表含 `Microsoft YaHei`/`Arial`；PNG 像素尺寸 = 逻辑尺寸 × 2；xlsx 可被 openpyxl 打开、内嵌图片字节 == 磁盘 PNG；关键标题/信号名/免责声明文本存在。判据：`python gen/verify.py` 输出 `RESULT: ALL PASS (N PASS, 0 FAIL)`、退出码 0。没有重写 verify 时不交付。 面板图 verify 还须含：`check_layout()` 0 问题；标为仿真采样的行逐拍回比对 trace 文件（T0 = 第一个采样）。
 6. **`read_image` 目检（硬步骤）**。先看整图，再裁/看关键区放大（可读 `work/preview_<name>.png`、`work/*_zoom*.png` 或对成品裁块）：中文渲染无豆腐块/方框；标题条、Panel 标题、信号名、底带文字、脚注无重叠、无越界、无截断；箭头/红圈编号/脚注编号一一对应；xlsx 各 sheet 图文不压字。脚本打印的 `[warn out of bounds]` / `out of bounds` / `short run` 一律当作缺陷修掉。若环境能开 Visio，抽查一个形状能否选中/移动并保存副本（不能开就在交付说明写"未做 Visio GUI 编辑抽检，仅 XML/结构自检"）。
@@ -91,4 +101,4 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 - **站点检查**：站点改动由 Codex/ChatGPT 自主检查与本次改动相关的资源、链接、缓存串、数据和页面渲染。只有用户明确要求独立审查或全站审计时，才按 `blueprint-ui-style/references/site-audit.md`（A0–A9）和 `blueprint-ui-style` 相关验证门执行；上站顺序（两个停点）见 `blueprint-ui-style/references/figure-pipeline.md` §6.2。
 - 冲突口径：归档/站点流程细节以 `blueprint-ui-style` 及站点约定为准；Visio 模板如何出图、如何自检以本 skill 为准；PNG 通用可读性底线参考 `pil-table-render`，但倍率按本 skill 的 2x 同源直出，不适用 `G.S=4`。
 
-<!-- ymzhu 2026-12-24 18:07 -->
+<!-- ymzhu 2026-12-24 19:18 -->

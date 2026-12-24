@@ -1,0 +1,71 @@
+{
+  "title": "DEMO   /   逻辑时钟树",
+  "meta": "示例数据    ·    FUNC + TEST",
+  "description": "虚构示例。接收分频、门控和测试复用。R 与 G 表示有直接 setup 和 hold 约束，感叹号表示有缺项。",
+  "modes": ["FUNC", "TEST"],
+  "clocks": {
+    "REF_CLK":    {"direct": 2},
+    "PHY_CLK":    {"direct": 2},
+    "PHY_DIV2":   {"master": "PHY_CLK",  "direct": 2, "seq": [1, 1], "transform": "edges(2 4 6)"},
+    "PIX_MAIN":   {"master": "PHY_DIV2", "direct": 2, "seq": [1, 1], "transform": "edges(1 3 4)"},
+    "PIX_ADJ":    {"master": "PHY_DIV2", "direct": 0, "seq": [1, 0], "transform": "edges(2 4 5)"},
+    "SCAN_DIV":   {"master": "PHY_DIV2", "direct": 2, "seq": [0, 1], "transform": "div(2)"},
+    "CFG_CLK":    {"direct": 2},
+    "WR_FUNC":    {"master": "PIX_MAIN", "direct": 0, "seq": [1, 0], "transform": "div(1)"},
+    "WR_TEST":    {"master": "CFG_CLK",  "setup": true, "hold": false, "seq": [0, 1], "transform": "div(1)"},
+    "PIX_INV":    {"master": "PIX_ADJ",  "direct": 2, "seq": [1, 0], "transform": "invert"},
+    "SLOW_TEST":  {"master": "SCAN_DIV", "direct": 2, "seq": [0, 1], "transform": "div(2)"},
+    "OSC_IN":     {"direct": 2, "note": "外部振荡器"},
+    "WAKE_CLK":   {"direct": 2, "note": "唤醒输入"},
+    "CTRL_CLK":   {"direct": 2, "note": "控制接口"},
+    "TIMER_CLK":  {"direct": 2, "note": "定时器输入"}
+  },
+  "bands": [
+    {
+      "title": "接收与分频",
+      "note": "D 端取参考信号，CK 端在 PHY_CLK 负沿采样",
+      "rows": [
+        [
+          {"ff": [["REF_CLK"], ["PHY_CLK"]], "edge": "fall", "label": "DIV2_NEG"},
+          "PHY_DIV2",
+          {"buf": "BUF"},
+          {"fork": [
+            [{"div": "÷1.5", "detail": "{1 3 4}"}, "PIX_MAIN", {"out": "A"}],
+            [{"div": "÷1.5 ADJ", "detail": "{2 4 5}"}, "PIX_ADJ", {"out": "B"}],
+            [{"div": "÷2"}, "SCAN_DIV", {"out": "C"}]
+          ]}
+        ]
+      ]
+    },
+    {
+      "title": "写时钟与测试选择",
+      "note": "WR_MUX/O   ·   同一引脚用 -add 保留两个时钟对象",
+      "rows": [
+        [
+          {"mux": [
+            [{"in": "A"}, {"icg": "PIX_EN | BYPASS"}],
+            ["CFG_CLK", {"and": "WRITE_EN"}]
+          ], "sel": "TEST_SEL"},
+          {"fork": [
+            [{"clock": "WR_FUNC", "note": "0 端"}],
+            [{"clock": "WR_TEST", "note": "1 端"}]
+          ]}
+        ]
+      ]
+    },
+    {
+      "title": "反相与慢速测试支路",
+      "note": "同名端口跨区相连",
+      "columns": 2,
+      "rows": [
+        [{"in": "B"}, {"inv": "INV"}, "PIX_INV"],
+        [{"in": "C"}, {"div": "÷2"}, "SLOW_TEST"]
+      ]
+    },
+    {
+      "title": "其余主时钟",
+      "note": "示例仅用于演示画法，未运行 STA",
+      "roots": ["OSC_IN", "WAKE_CLK", "CTRL_CLK", "TIMER_CLK"]
+    }
+  ]
+}
