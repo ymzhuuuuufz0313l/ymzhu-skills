@@ -58,6 +58,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 
 | Skill | 做什么 |
 |---|---|
+| `hk1v11-delivery-gate` | HK1V11 的 L0–L3 交付分级、preflight 与回传 overlay 校验；交付完成不依赖 VM 或服务器运行 case |
 | `daily-report` | 把当天对话/工作整理进 `E:\每日记录\` 的日报/周报/遗留问题体系 |
 | `workflow-maintainer` | 维护工作流偏好、变更日志（CHANGES.md）、文件尾签名规则 |
 | `report-organizer` | 整理 Markdown 报告并按规则移入 `E:/report` |
@@ -85,4 +86,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-24 11:38 -->
+<!-- ymzhu 2026-12-24 11:51 -->
