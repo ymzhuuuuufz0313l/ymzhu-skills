@@ -13,7 +13,7 @@
 - **硬约束**：纯 CSS `@keyframes`（无 JS/无外部引用/无外部字体）；`@media (prefers-reduced-motion:reduce){*{animation:none!important}}`；只用站点 :root 色板；**根元素必须显式数值 `width`/`height`（=viewBox 尺寸）**——`width="100%"` 在站点 `.lb-thumb{width:fit-content}` 包裹下无固有尺寸会塌缩成 0（2026-10-26 实测）。
 - **QA 双检查器**（`HK1V11/script/_chapter_viz/`）：`_svg_qa.py`（XML/无JS/无外联/reduced-motion/签名）+ `_svg_anim_qa.py`（infinite 动画含 opacity 0→1 / scale 0→1 入场语义即打回；逗号分隔多动画 shorthand 须分段解析）。
 - **上下文经济学**：数据图（条形/环形）手算几何易撑爆 subagent 上下文 → 让 subagent **写生成器脚本**（ast 取数+代码算几何+内置自检）再执行，实测可复跑（`gen_donut_svg.py`）。
-- **图面干净**：图内脚注**不与页面正文重复**——口径说明页面 blockquote 已有的，图里直接删；图只放"看表时此刻需要"的信息。
+- **图面干净**：图内脚注和网站图注**不与页面正文重复**——口径说明页面 blockquote 已有的，图里直接删；只保留读者看图时必须知道的口径、来源、限制和关键解释。
 - **视觉验证（Windows 本机）**：Edge 无头截图 `msedge --headless=new --disable-gpu --user-data-dir=<每次新目录> --virtual-time-budget=8000 --screenshot=<png> <file:///…svg>`——**文件延迟落盘**（进程退出后 1–30s，轮询 `[ -f ]` 最多 ~40s 再判失败）；**一次工具调用只渲染一张**；中文走系统字体正常（cairosvg 无 CJK 出豆腐块，只适合结构自检）。诊断签名："直接 URL 能显示、页面里空白" = `<img>` 上下文问题（wrapper CSS/JS），先查 `.lb-thumb`/lightbox 包裹与 fit-content×百分比宽，不要疑文件本体/部署/缓存。
 - **聊天分享**：聊天附件预览不支持 SVG → 用 Edge 渲染法出 PNG 快照（放站点 `png_preview/` 本地存档，不提交进站点仓库）。
 
@@ -81,4 +81,4 @@ HTML 引用一律指向动画版（`anim/xxx.svg`）；无静态对照的单文�
 | hk1v11-synthesis-postpt-practice | 6 张 | 已迁 /anim/ 约定；fx.js v4 自动受益；动效升级按需另开任务 |
 | hk1v11-lc-cpuwr-history · synthesis-integration-flow-guide · 根站 | 若干 | fx.js v4 自动受益；既有动效口径维持用户 10-28 指示，不追改 |
 
-<!-- ymzhu 2026-11-18 14:30 -->
+<!-- ymzhu 2026-12-24 18:07 -->

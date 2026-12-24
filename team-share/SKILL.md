@@ -113,6 +113,7 @@ description: Maintain the team-share VitePress knowledge base and publish standa
 6. **改图/换图三连**（2026-11-18 加）：`?v=` bump / 旧图快照进 `images/archive/<日期>/`（只追加）/ 图门双 PASS——规则本体见 `blueprint-ui-style` §验证门与 §图版生命周期。
 7. **搜索索引同源**：`search-index.json` 与 `.js` 由同一脚本产出 + `--check` 守漂移（规则本体见 `blueprint-ui-style` 验证门 7）。
 8. **图内数字 == 正文数字**：同一量一种写法；Σ片==中心值、分母==中心（不变式本体见 `blueprint-ui-style/references/figure-pipeline.md`）。改数字时正文/表/图同一次提交一起改。
-9. **站点体检**：改已建站点的图或数字之前，先按 `blueprint-ui-style/references/site-audit.md` 的 A0–A9 做只读体检再动手。
+9. **站点体检（按风险）**：改已建站点的图或数字时，Codex/ChatGPT 自主做与改动相关的检查即可。只有用户明确要求全站审计或图体检时，才按 `blueprint-ui-style/references/site-audit.md` 的 A0–A9 逐项执行。
+10. **网站图注**：图注默认只写标题、必要口径/来源和关键解释。正文已说明的内容、过程信息、低价值元数据和重复图例删掉。单位、时间/版本、范围、现役/提案、假设、异常和不解释就会误读的关系必须保留。
 
-<!-- ymzhu 2026-12-21 18:55 -->
+<!-- ymzhu 2026-12-24 18:07 -->

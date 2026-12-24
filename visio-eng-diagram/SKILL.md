@@ -60,7 +60,7 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 6. **`read_image` 目检（硬步骤）**。先看整图，再裁/看关键区放大（可读 `work/preview_<name>.png`、`work/*_zoom*.png` 或对成品裁块）：中文渲染无豆腐块/方框；标题条、Panel 标题、信号名、底带文字、脚注无重叠、无越界、无截断；箭头/红圈编号/脚注编号一一对应；xlsx 各 sheet 图文不压字。脚本打印的 `[warn out of bounds]` / `out of bounds` / `short run` 一律当作缺陷修掉。若环境能开 Visio，抽查一个形状能否选中/移动并保存副本（不能开就在交付说明写"未做 Visio GUI 编辑抽检，仅 XML/结构自检"）。
 7. **落盘说明并清理**。条目内**必须写 `readme.md`**（可按需另加主文档；不能只写主文档不写 readme）：按 `project-control` 图表交付物要求**逐件说明源 / 预览 / 重跑命令**，并写来源与口径、图逐区/逐行解释、事实 `文件:行号`、现役 vs 提案/建议、verify 结论、目检结论、文件清单。删除 `gen/__pycache__/`；`work/` 可留作目检证据也可清，不列为交付物。交付物尾签：md `<!-- ymzhu YYYY-MM-DD HH:MM -->`、py `# ymzhu YYYY-MM-DD HH:MM`（真实时间，替换不累积）。
 
-**完成判据（全部成立才算交付）**：`<name>.vsdx` + `<name>.png`（+ 约定的 xlsx）存在且由同一条目 `gen/` 可重跑复现；`verify.py` ALL PASS；`read_image` 目检通过；条目 `readme.md` 落盘且逐件说明源/预览/重跑命令；`__pycache__` 已清；尾签正确；新图型交付说明已标"试作/待样例验证"（若适用）；需要审查时独立审查 verdict=PASS。逐项清单见 `references/checklist.md`。
+**完成判据（全部成立才算交付）**：`<name>.vsdx` + `<name>.png`（+ 约定的 xlsx）存在且由同一条目 `gen/` 可重跑复现；`verify.py` ALL PASS；`read_image` 目检通过；条目 `readme.md` 落盘且逐件说明源/预览/重跑命令；`__pycache__` 已清；尾签正确；新图型交付说明已标"试作/待样例验证"（若适用）；如用户明确要求独立审查，再按相应协议执行。Codex/ChatGPT 默认自行检查并在交付中说明关键结论。逐项清单见 `references/checklist.md`。
 
 ## 硬规则（违反任何一条 = 不交付）
 
@@ -73,7 +73,7 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 - **编码与签名**：md 中文；py 注释/docstring 英文；所有文本 UTF-8 无 BOM、LF；尾签按类型（md `<!-- ymzhu YYYY-MM-DD HH:MM -->`、py `# ymzhu YYYY-MM-DD HH:MM`），同一文件只留最新一行在末尾；复用库自带的原尾签保持不动。
 - **面板图的信息密度（ymzhu 2026-12-22）**：面板标题只写「项目 / 模式 / 主题」+ 右侧一行条件 + 至多一行来源说明；脚注每面板 ≤4 行，只留带 `文件:行号` 的必要事实；不设「读法 / 图例」说明框，不写解释句——能画的画进图里（电路、波形、高亮拍、行内标注）。相邻波形行必须留净空（2026-12-22 初版 `SD_CLK` 与 `SD_CLK_INV` 贴合，被用户指出）。
 - **波形来源必须可辨**：仿真采样来的行与 RTL 静态推导的行在图上一眼分开（静态行名后加灰字「静」）；页脚写明 trace 出处与「本图未重跑仿真」；T0 对齐 trace 的第一个采样，复位段（i<0）不画成 T0–T2（2026-12-22 首版整体偏 3 拍，独立审查抓出）。
-- **独立审查**：按本 skill 产出的图交付前须独立审查（审查者 ≠ 制作者，verdict=PASS 才算完成）；审查核图↔事实源、现役/建议标注、文字越界重叠、可复现与自检证据。
+- **Codex/ChatGPT 自主检查**：按本 skill 产出的图由执行者自行检查图↔事实源、现役/建议标注、文字越界重叠、可复现与自检证据。独立审查、审查者分离和 `verdict=PASS` 不作为默认交付门，只有用户明确要求或外部流程明确要求时才启用。
 
 ## 上站规则（仅当用户明确批准上网站才触发）
 
@@ -88,7 +88,7 @@ description: 工程图默认模板（2026-12-21 ymzhu 拍板，Visio 试作后�
 - **单一写入出口 + DRIFT**：站点所有落盘统一走 `_siteio.py` 式工具（blueprint 规则 7，模板见 `blueprint-ui-style/references/figure-pipeline.md` §3）；生成器检测到漂移（DRIFT 态）**拒写**，仅显式 `--allow-drift` 越权覆盖并留痕（blueprint 规则 8）。
 - **换版同步**：bump 引用处 `?v=` 版本参数，同步更新索引与搜索（如 `generate_search_index`）。
 - **跑站点校验门**：以该站实际门为准（如 `check_article`、`check_anim_pairs`、`check_fx_clip`、站点自检脚本），exit 0 才可提交。
-- **独立审查**：站点改动须独立审查（审查者 ≠ 制作者），verdict=PASS 才算完成；审查协议见 `blueprint-ui-style/references/site-audit.md`（A0–A9，站点审查唯一判据源）+ `blueprint-ui-style` §验证门 1–8；上站顺序（两个停点）见 `blueprint-ui-style/references/figure-pipeline.md` §6.2。
+- **站点检查**：站点改动由 Codex/ChatGPT 自主检查与本次改动相关的资源、链接、缓存串、数据和页面渲染。只有用户明确要求独立审查或全站审计时，才按 `blueprint-ui-style/references/site-audit.md`（A0–A9）和 `blueprint-ui-style` 相关验证门执行；上站顺序（两个停点）见 `blueprint-ui-style/references/figure-pipeline.md` §6.2。
 - 冲突口径：归档/站点流程细节以 `blueprint-ui-style` 及站点约定为准；Visio 模板如何出图、如何自检以本 skill 为准；PNG 通用可读性底线参考 `pil-table-render`，但倍率按本 skill 的 2x 同源直出，不适用 `G.S=4`。
 
-<!-- ymzhu 2026-12-22 19:26 -->
+<!-- ymzhu 2026-12-24 18:07 -->

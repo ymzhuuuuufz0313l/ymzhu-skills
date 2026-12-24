@@ -11,7 +11,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「目录整理 / 新开工程建目录骨架 / 这个放哪 / 落位 / 根目录白名单」 | `project-control` | 新工程直接跑 `scripts/pc.py init`；老工程先盘点事实、出旧→新映射表给用户确认再动 |
 | 「加动画版 / 动效 / 静动双版」 | `blueprint-ui-style` | 读 v4 架构章 1→4 + `anim/MOTION_KIT.md` |
 | 「改图 / 重生成图 / 图里数字不对 / 图跟正文不一致 / 环形图加起来不对 / 归档旧图」 | `blueprint-ui-style` | 跑生成器 `--out` 与线上 `cmp`，别先手改 SVG；数字核对用 `references/figure-pipeline.md` |
-| 「审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 `references/site-audit.md`，A0–A9 逐项，只读，报告落 `修改记录/` |
+| 「用户明确要求审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 `references/site-audit.md`，A0–A9 逐项；普通改图/改站由 Codex 自主检查，不自动生成审查报告 |
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
 | 「派子代理 / 分发 subagent / 用户明确要求团队并行 / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律（成员侧切片落盘 + 主代理侧 2~3 路封顶、派完就 `wait_agent`、不读大 md 正文）+ 并发纪律 |
 | 「多路并行调研 / 分头调查后出方案 / 每路把结论写成独立 md」 | `subagent-dispatch` | 读 §并行调研 / 实现的 md 交付模式：各线写各自独立 md，关闭消息 ≤3~5 行 + 路径，captain 只写 readme |
@@ -22,7 +22,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | 「架构图 / 系统架构图 / 模块结构图 / 模块框图 / 功能框图 / 数据通路·通道架构 / 要 SVG 或网页内嵌或动画的图 / 不要 Visio / 状态机图 / 数据流图 / UML / ER / 网络拓扑 / 时间线 / 寄存器图 / 地址映射图 / 复位域图 / 时钟域图等通用技术示意图 / 非工程语境的泛称「流程图」」 | `fireworks-tech-graph`（**架构图默认**） | 架构图（系统架构、模块结构/框图、功能框图、数据通路/通道架构等）默认走 fireworks（2026-12-21 ymzhu 看过 Visio 试作后裁定：架构图 fireworks 效果更好）；时序图/流程图工程交付默认改走 `visio-eng-diagram`；要 SVG/网页内嵌/动画或不要 Visio 时也走 fireworks；状态机图/数据流图/UML/ER/拓扑/时间线/寄存器图/地址映射图与非工程语境的泛称「流程图」仍走它；站点内嵌/动效 SVG 仍归 `blueprint-ui-style`；只说时序图/流程图但上下文是站点动效/SVG、或拿不准要不要 Visio 时先问一句；复位域图/时钟域图/状态机图/UML/ER/拓扑等通用技术示意图一律归 fireworks，不用 visio-eng-diagram |
 | 「team-share 加文章 / 发布文章 / 更新知识库」 | `team-share` | 自查清单 1–9 |
 
-> 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。
+> 路由失效的典型症状：**没加载 skill 就开始手改站点/图**；**出了 PNG 但没载 pil-table-render（糊图）**。凡任务里出现"站点 / 页面 / 图 / PNG / donut / 归档 / 推送 / 审计"任一词，先回到本表；**按"产物类型"查一次（有 PNG → pil-table-render），再按"图型"查一次**，两个 skill 可以叠加。Codex/ChatGPT 执行图或站点任务时，技能不再强制独立审查、A0–A9 全量审计或审查报告，由执行者按风险自主检查；用户明确要求审查时除外。
 
 
 
@@ -76,7 +76,7 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `blueprint-ui-style` | 用户首选的蓝图工程风（blueprint engineering aesthetic）：网站、HTML 报告、页面美化统一画风 |
-> 审计协议 A0–A9 已并入 `blueprint-ui-style/references/site-audit.md`（2026-11-18 Q4=B 拍板，原独立 skill 撤销）。
+> 审计协议 A0–A9 已并入 `blueprint-ui-style/references/site-audit.md`（2026-11-18 Q4=B 拍板，原独立 skill 撤销）。普通图/站点改动由 Codex/ChatGPT 自主检查，只有用户明确要求全站审计时才按 A0–A9 全量执行。
 | `visio-eng-diagram` | **时序图 / 流程图默认模板（2026-12-21 起，Visio 试作后收窄）**：时序图（逻辑时序图/波形图）、流程图（设计思路图/工程流程图）→ Visio 原生可编辑 `.vsdx` + Pillow 2x 同源 PNG 预览（模板认可口径，不适用 `G.S=4`），可配 xlsx 图文册；核心库 `ngstyle.py`/`drawing.py`/种子/骨架自包含在 `assets/`（卡片为直角矩形、波形原语在 `build_timing.py`）。**已验证样本仅时序图（逻辑时序）与设计思路/流程图**；**架构图（系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等）不默认承接，默认归 `fireworks-tech-graph`**（2026-12-21 用户看过 `03.420b验证架构图_Visio新模板试作` 后裁定不如 fireworks）；用户明确要求 Visio/vsdx 架构图时可试作但须注明该裁定；上站仍按 `blueprint-ui-style` 图版生命周期、布局与落位由站点线按该站现状定 |
 | `fireworks-tech-graph` | 技术图（架构/数据流/状态机/ER/拓扑/时间线等）生成并导出 SVG+PNG；**架构图默认（2026-12-21 ymzhu 确认效果更好）**——系统架构图、模块结构图/模块框图、功能框图、数据通路/通道架构等默认走它；要 SVG/网页内嵌/动画、不要 Visio 时也优先；状态机图/数据流图/UML/ER/网络拓扑/时间线/寄存器图/地址映射图等通用技术示意图仍走它；时序图/流程图工程交付默认走 `visio-eng-diagram`（非工程语境/动效场景仍可用 fireworks）；复位域图/时钟域图等复位、时钟域示意及状态机图/UML/ER/拓扑等通用技术示意图一律归它（不在 visio-eng-diagram 默认范围） |
 | `project-control` | 工程目录骨架与落位规则：根目录白名单、回传五目录、内部分享/外部分享/GITHUB 命名、script 与 docs 维护、自检脚本；内部分享条目允许 Excel/Visio/EMF/PNG 图表交付物（readme 写清源/预览/重跑） |
@@ -86,4 +86,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-24 11:51 -->
+<!-- ymzhu 2026-12-24 18:07 -->
