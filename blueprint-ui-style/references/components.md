@@ -66,4 +66,4 @@ plt.rcParams.update({'text.color':INK,'figure.facecolor':PAPER,'axes.facecolor':
 - tag 语义变体：`.tag-warn/.tag-bad/.tag-info/.tag-muted`（中性标签不占用琥珀强调色）。
 - 学习路径/入口页：8 步 `card-mini` 网格（STEP N + 标题 + 一句话），锚点跳详情。
 
-<!-- ymzhu 2026-12-25 09:50 -->
+<!-- ymzhu 2026-12-25 10:23 -->

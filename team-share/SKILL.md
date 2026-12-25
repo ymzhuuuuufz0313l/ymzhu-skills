@@ -42,7 +42,7 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 - 主知识库：`E:\project\team-share\`，URL `https://ymzhuuuuufz0313l.github.io/team-share/`
 - 独立文章：`E:\project\team-share-public\<slug>\`，URL `https://ymzhuuuuufz0313l.github.io/team-share-public/<slug>/`
 - slug 与章节文件名用 kebab-case 或拼音；每篇文章独立目录；独立文章内**不要**链接回主知识库。
-- **视觉风格**　技术站点统一参考 420b 首页和 `architecture.html` 的“深色首屏 + 暖纸正文”。用细网格、柔和光晕与内容层次衔接墨蓝标题区和暖纸阅读区。单行导航和各页共用 `css/style.css`。明暗主题和动效设置见 `blueprint-ui-style/references/design-tokens.md`。局部修订保留原站其余外观。
+- **视觉风格**　新建或改版首页沿用 `blueprint-ui-style` 的统一结构：墨蓝首屏、跨界概览栏、左侧分组目录、右侧图解速览与时间线。整站采用深色首屏和暖纸正文体系。局部修订保留原站其余外观。
 - **标题编号（强制）**：h2 `## 1. xxx`，h3 `### 1.1 xxx`，h4 `#### 1.1.1`，跟随父级编号；TOC 取自标题文本，所以 TOC 里也要看得到编号。
 - **标题级别一致（强制）**：语义同级的标题必须同一 heading 级别；每个 sheet 内编号独立从 1 开始。
 - **多页标题**　章节分组和章号放在 h1 上方的小字行，h1 只写主题。页内 h2 从 1 开始。调整标题后同步检查页内目录、`#toc-N` 链接和正文交叉引用。
@@ -103,4 +103,4 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 9. **站点体检（按风险）**：改已建站点的图或数字时，Codex/ChatGPT 自主做与改动相关的检查即可。只有用户明确要求全站审计或图体检时，才按 `blueprint-ui-style/references/site-audit.md` 的 A0–A9 逐项执行。
 10. **网站图注**：图注默认只写标题、必要口径/来源和关键解释。正文已说明的内容、过程信息、低价值元数据和重复图例删掉。单位、时间/版本、范围、现役/提案、假设、异常和不解释就会误读的关系必须保留。
 
-<!-- ymzhu 2026-12-24 20:08 -->
+<!-- ymzhu 2026-12-25 10:23 -->
