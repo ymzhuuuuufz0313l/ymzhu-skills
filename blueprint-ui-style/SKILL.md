@@ -1,13 +1,20 @@
 ---
 name: blueprint-ui-style
-description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint engineering aesthetic），做网站、HTML 报告、页面美化、前端界面时优先使用；含「动画/静态双版 SVG 站点架构 v4」「新站搭建强制流程」「图版生命周期与归档标准」「图生成管线契约」与「站点图审计协议 A0–A9（references/site-audit.md）」。触发词："画风"、"用我喜欢的风格"、"蓝图风"、"之前的网站风格"、"blueprint"、"动画svg"、"动效"、"静态版"、"切换动画"、"新网站"、"新站"、"建站"、"做一个网站"、"改站点"、"更新站点"、"改图"、"重生成图"、"图不对"、"图跟正文不一致"、"归档旧图"、"站点审计"、"审计站点"、"全站核对"、"扫一遍站点"、"图体检"、"环形图加起来不对"、"双版图对不对"、"audit site"。构建任何网页/UI/报告站点、改动已建站点的图/页面、或审计站点图时都必须先加载本 skill。
+description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint engineering aesthetic），做网站、HTML 报告、页面美化、前端界面时优先使用。技术站新建或首页改版时，统一首屏、概览栏、左侧分组目录、右侧图解速览与时间线。含「动画/静态双版 SVG 站点架构 v4」「新站搭建强制流程」「图版生命周期与归档标准」「图生成管线契约」与「站点图审计协议 A0–A9（references/site-audit.md）」。触发词："画风"、"用我喜欢的风格"、"蓝图风"、"之前的网站风格"、"blueprint"、"动画svg"、"动效"、"静态版"、"切换动画"、"新网站"、"新站"、"建站"、"改首页"、"统一首页"、"首屏"、"做一个网站"、"改站点"、"更新站点"、"改图"、"重生成图"、"图不对"、"图跟正文不一致"、"归档旧图"、"站点审计"、"审计站点"、"全站核对"、"扫一遍站点"、"图体检"、"环形图加起来不对"、"双版图对不对"、"audit site"。构建任何网页/UI/报告站点、改动已建站点的图/页面、或审计站点图时都必须先加载本 skill。
 ---
 
 # Blueprint UI Style（蓝图工程风）—— 用户首选画风
 
-> **首选样式（2026-12-24 用户确认）**　技术站点默认沿用 [420b 首页](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/) 的标题与单行导航，以及 [整体架构](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/architecture.html) 的章节排版。参照本机 `E:\project\team-share-public\hk1v11-longcode-420b-verification\`，用户认可的样式基线是 `d3c97d1`。
-> **深色首屏 + 暖纸正文** 是新建和整体美化技术站点的统一参考。首页标题区用墨蓝蓝图背景、琥珀色短标识和暖白衬线大标题。用细网格、柔和光晕和内容层次衔接下方暖纸色的目录与正文。内页沿用纸底，桌面目录和正文直接排在同一底色上。明暗主题和动效设置见 `references/design-tokens.md`。
-> 顶栏按主题分组，右侧放搜索和动效开关。首页配一句导语和主题示意。内页左侧放本页目录，右侧用简短结论带出图表与正文。按新主题换文案、数据和示意图。局部修改保留原站其余样式。
+## 技术站首页的默认结构
+
+**新建多页技术站、整站美化和已有首页改版都采用同一套结构。** 以 [HV2M23 综合与集成签核首页](https://ymzhuuuuufz0313l.github.io/team-share-public/synthesis-integration-flow-guide/) 为布局参考，右栏下半部采用 [420b 首页](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/) 的带日期时间线。
+
+1. **统一顶栏**。首页和章节页共用品牌、首页链接、分组导航、搜索入口和动效开关。
+2. **墨蓝首屏**。`.hero` 从 `#0d1526` 渐变到 `#131f38`，叠加蓝图细网格与柔和光晕。左边放项目标识、大标题、导语和阅读入口，右边展示本项目的技术示意。
+3. **概览栏**。用一条可点击的 `.metrics` 横跨首屏和暖纸正文的交界，连接关键指标与对应章节。
+4. **左侧分组目录，右侧图解速览与时间线**。两栏共用 `#f4f1ea` 暖纸底。左侧按组逐行列出章节，右侧先放可切换、可放大的技术图，下方展示关键进展。窄屏按目录、图解、时间线的顺序排列。
+
+章节页沿用 [420b 整体架构](https://ymzhuuuuufz0313l.github.io/team-share-public/hk1v11-longcode-420b-verification/architecture.html) 的本页目录与正文排版。局部改图或改文案保留其余布局。用户另有设计要求时按当次要求执行。
 
 ## 使用规则（重要）
 
@@ -23,7 +30,7 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
    | 任务长相 | 必读 | references |
    |---|---|---|
-   | 建新站 / 骨架改造 | 本文§新站 | `references/sitebuild.md`、`references/components.md` |
+   | 建新站 / 改首页 / 骨架改造 | 本文§技术站首页的默认结构 | `references/sitebuild.md`、`references/components.md` |
    | 页面美化 / 改组件 / 历史注记 | 本文§设计系统和内容原则 | `references/design-tokens.md` `references/components.md` |
    | 加动画版 / 改动效 | 本文§v4 核心契约 | `references/anim-v4.md` |
    | **改已建站点的图 / 数字** | 本文§验证门 + §图版生命周期 | `references/figure-pipeline.md` |
@@ -66,7 +73,7 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 
 ## 新站搭建（站点 = 固定模块组装，强约束）
 
-新建多页技术站、整站美化时按 `references/sitebuild.md` 组装 420b 首页、章节和共享组件。`site-template/` 提供通用目录与动效引擎，旧版导航和首页布局仅供维护老站。用户指定其他风格时按用户要求执行。
+按 `references/sitebuild.md` 选用首页、章节和共享组件，布局与交互细节见 `references/components.md`。`site-template/` 提供通用目录与动效引擎，旧版导航和首页布局仅供维护老站。用户指定其他风格时按用户要求执行。
 
 ## 图版生命周期与归档标准（2026-11-04 用户拍板；6–9 为 2026-11-18 新增；1–3 于 2026-11-30 按 ymzhu 拍板改写）
 
@@ -96,4 +103,4 @@ description: 用户偏好的网页/UI 画风（蓝图工程风 blueprint enginee
 - ❌ 用户只说"作图/改数据"却写了站点、归档、`?v=`、索引（越界；结果对也算违规）；新数据到手不问"采纳哪几份 / 上不上站 / 标签怎么写"就动手；守卫里写死 `== 29` / `vals[14]=="36.66"` 这类字面量
 - ❌ `images/` 顶层堆图；`archive/<日期>/` 用归档动作日而非旧版内容日；`png/` 里的件落后于 `svg/` 当前版；为了"整理"把 archive 原件移走（archive 只增不改不删——要当前版就复制，不搬）
 
-<!-- ymzhu 2026-12-24 20:08 -->
+<!-- ymzhu 2026-12-25 09:50 -->
