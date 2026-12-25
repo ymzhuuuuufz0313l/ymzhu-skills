@@ -6,12 +6,12 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 
 | 你会怎么说 / 任务长什么样 | 走哪个 skill | 进去后第一件事 |
 |---|---|---|
-| 「做个网站 / 新站 / 加一个站点 / 用我喜欢的风格」 | `blueprint-ui-style` | 按 `blueprint-ui-style/references/sitebuild.md` 复用 420b 首页标题、分组导航与整体架构页正文 |
-| 「改一下站点 / 页面美化 / 改组件」 | `blueprint-ui-style` | 读 §内容原则和 `blueprint-ui-style/references/components.md`，历史注记默认折叠，必要解释可见 |
+| 「做个网站 / 新站 / 加一个站点 / 用我喜欢的风格」 | `blueprint-ui-style` | 按 [页面与模板](blueprint-ui-style/references/sitebuild.md) 组装，首页采用 HV2M23，内页采用 420b「整体架构」 |
+| 「改一下站点 / 统一风格 / 页面美化 / 改组件」 | `blueprint-ui-style` | 依据 [改版范围](blueprint-ui-style/references/sitebuild.md) 和 [组件](blueprint-ui-style/references/components.md) 覆盖首页及各类内页。指定页面或组件时只改该范围 |
 | 「目录整理 / 新开工程建目录骨架 / 这个放哪 / 落位 / 根目录白名单」 | `project-control` | 新工程直接跑 `scripts/pc.py init`；老工程先盘点事实、出旧→新映射表给用户确认再动 |
-| 「加动画版 / 动效 / 静动双版」 | `blueprint-ui-style` | 读 v4 架构章与站内 `images/anim/MOTION_KIT.md`（旧版在 `anim/`） |
-| 「改图 / 重生成图 / 图里数字不对 / 图跟正文不一致 / 环形图加起来不对 / 归档旧图」 | `blueprint-ui-style` | 跑生成器 `--out` 与线上 `cmp`，别先手改 SVG；数字核对用 `references/figure-pipeline.md` |
-| 「用户明确要求审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 `references/site-audit.md`，A0–A9 逐项；普通改图/改站由 Codex 自主检查，不自动生成审查报告 |
+| 「加动画版 / 动效 / 静动双版」 | `blueprint-ui-style` | 读 [动画规范](blueprint-ui-style/references/anim-v4.md) 与站内 `images/anim/MOTION_KIT.md`（旧版在 `anim/`） |
+| 「改图 / 重生成图 / 图里数字不对 / 图跟正文不一致 / 环形图加起来不对 / 归档旧图」 | `blueprint-ui-style` | 按 [图生成与发布](blueprint-ui-style/references/figure-pipeline.md) 用生成器 `--out` 预览并与当前版比较。明确要求上站后再发布 |
+| 「用户明确要求审计站点 / 全站核对 / 扫一遍这些图 / 图体检」 | `blueprint-ui-style` | 读 [全站审计](blueprint-ui-style/references/site-audit.md) 的 A0–A9。普通改图和改站由 Codex 自主检查，无须审查报告 |
 | 「跑闸门 / preflight / 能不能交付 / 改完图要交付 / 推送前检查」 | `hk1v11-delivery-gate` | preflight → git add（显式路径）→ commit → push → ls-remote |
 | 「派子代理 / 分发 subagent / 用户明确要求团队并行 / 上下文爆了 / 成员死了」 | `subagent-dispatch` | 选模型 + 上下文纪律（成员侧切片落盘 + 主代理侧 2~3 路封顶、派完就 `wait_agent`、不读大 md 正文）+ 并发纪律 |
 | 「多路并行调研 / 分头调查后出方案 / 每路把结论写成独立 md」 | `subagent-dispatch` | 读 §并行调研 / 实现的 md 交付模式：各线写各自独立 md，关闭消息 ≤3~5 行 + 路径，captain 只写 readme |
@@ -86,4 +86,4 @@ ymzhu（HK1V11 芯片数字后端）的 Agent Skill 库。每个目录一个 ski
 | Skill | 做什么 |
 |---|---|
 | `office-com-reader` | 读取加密/受保护的 Office（xlsx/docx/pptx）与 PDF：原生 COM API + pypdf + Acrobat COM 兜底，兼容企业 DLP 透明加密 |
-<!-- ymzhu 2026-12-24 19:18 -->
+<!-- ymzhu 2026-12-25 10:53 -->

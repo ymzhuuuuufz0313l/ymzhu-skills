@@ -1,11 +1,11 @@
 ---
 name: team-share
-description: 维护 team-share VitePress 知识库与 team-share-public 独立技术文章。用于添加文章、更新知识库、公开分享、导出单页、建站、维护站点和发布文章。多页站优先参考 420b 首页与整体架构页，历史注记默认折叠。
+description: 维护 team-share VitePress 知识库与 team-share-public 独立文章，用于增改文章、导出单页、建站、全站改版和发布。技术站首页参考 HV2M23，内页参考 420b「整体架构」。
 ---
 
 # Team Share Skill
 
-> 用户首选 `hk1v11-longcode-420b-verification` 首页与整体架构页。结合 `blueprint-ui-style` 使用，具体组件见 `blueprint-ui-style/references/sitebuild.md`。Codex/ChatGPT 按改动自主检查，普通改站无须独立审查、全量审计或审查报告。
+> 多页技术站使用 [蓝图工程风](../blueprint-ui-style/SKILL.md)。首页采用 HV2M23，内页采用 420b「整体架构」。改站点或统一风格默认覆盖首页、章节、专题、学习路径、索引、历史页及其模板。指定局部时仅修改该范围。Codex/ChatGPT 按改动自主检查。
 
 ## Trigger
 
@@ -26,8 +26,8 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 
 1. **提取元数据**：title、slug、正文、图片。只给了主题没给内容 → 先向用户要内容。
 2. **前置检查**：GitHub 仓库 `https://github.com/ymzhuuuuufz0313l/team-share-public` 必须存在（不存在 → 让用户先建）；本地 `E:\project\team-share-public\`。
-3. **选骨架**　多页技术站参考 `E:\project\team-share-public\hk1v11-longcode-420b-verification\` 的 `index.html`、`architecture.html`、`css/style.css`、`js/site.js`、`js/lightbox.js` 和 `vendor/marked.min.js`。`site-template/` 提供通用目录与动效引擎。短篇单页可沿用 `page.html` 和配套样式脚本。
-4. **按主题组织**　首页使用琥珀短标识、暖白大标题、一句导语和相关示意。下方放关键指标、分组目录与图解。单行顶栏共用首页、主题下拉、搜索和动效开关。用 `groups` 与 `chapters` 维护全部章节、关键词和顺序，章数多时分组，确保每章都能从菜单和搜索进入。
+3. **选骨架**　按 [页面与模板](../blueprint-ui-style/references/sitebuild.md) 组装。首页参考 `synthesis-integration-flow-guide/index.html`，内页参考 `hk1v11-longcode-420b-verification/architecture.html`。复用 `site-template/` 的目录与动效引擎，短篇单页可沿用 `page.html`。
+4. **按主题组织**　各页共用品牌、首页、分组导航、搜索、动效开关和页脚。用 `groups` 与 `chapters` 维护章节、关键词和顺序，让每章都能从菜单和搜索进入。
 5. **填内容**　替换示例数据、主题示意及其初始化、站名、搜索例词、链接与页脚。每章 `data-page` 对应文件名去掉扩展名。正文去掉 VitePress 页头，放进 `<script type="text/template" id="md">`。当前结论、限制、待办和必要解释留在正文，历史注记默认折叠。
 6. **fx 特效引擎**：首页与章节页已自带 `fx.css` / `fx.js` 双 tag，**禁止删除、禁止改引擎文件**；`?v=` 取全仓库当前统一值。规范见仓库根级 `PAGE_FX.md`。
 7. **根占位页**：`E:\project\team-share-public\index.html` 不存在则建一个简单占位页；并在根导航登记新文章入口。
@@ -42,7 +42,7 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 - 主知识库：`E:\project\team-share\`，URL `https://ymzhuuuuufz0313l.github.io/team-share/`
 - 独立文章：`E:\project\team-share-public\<slug>\`，URL `https://ymzhuuuuufz0313l.github.io/team-share-public/<slug>/`
 - slug 与章节文件名用 kebab-case 或拼音；每篇文章独立目录；独立文章内**不要**链接回主知识库。
-- **视觉风格**　新建或改版首页沿用 `blueprint-ui-style` 的统一结构：墨蓝首屏、跨界概览栏、左侧分组目录、右侧图解速览与时间线。整站采用深色首屏和暖纸正文体系。局部修订保留原站其余外观。
+- **视觉风格**　HV2M23 首页用墨蓝首屏和跨界概览栏，左侧分组目录，右侧图解速览与时间线。内页按 420b「整体架构」排版，左侧吸顶本页目录，右侧暖纸正文以标题和导语开篇，再展示图表与依据。首屏与概览栏仅用于首页。
 - **标题编号（强制）**：h2 `## 1. xxx`，h3 `### 1.1 xxx`，h4 `#### 1.1.1`，跟随父级编号；TOC 取自标题文本，所以 TOC 里也要看得到编号。
 - **标题级别一致（强制）**：语义同级的标题必须同一 heading 级别；每个 sheet 内编号独立从 1 开始。
 - **多页标题**　章节分组和章号放在 h1 上方的小字行，h1 只写主题。页内 h2 从 1 开始。调整标题后同步检查页内目录、`#toc-N` 链接和正文交叉引用。
@@ -53,7 +53,7 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 
 ## 旧站组件速查表
 
-以下类名适用于使用 `site-template/css/style.css` 的站点。首选的 420b 版按 `blueprint-ui-style/references/components.md` 组装。
+以下类名仅用于维护采用 `site-template/css/style.css` 的旧站。新建和改版页面见 [站点组件](../blueprint-ui-style/references/components.md)。
 
 | 组件 | 类名 | 用途 |
 |---|---|---|
@@ -87,7 +87,7 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
   1. 纯 CSS、无 script、零数据改动、终态 = 静态图；静态版是事实源并保留为 fallback，页面 `<img>` 指向动画版（`anim/<name>.svg`）。
   2. **必须有常驻循环特效**（图常在页面下半部，一次性入场等用户滚到时已播完）；入场效果一律一次性、不循环。
   3. **用文字光带，不用扫光带**：光只在文字字形内滑过（与首页标题同技法），亮峰白色，**禁红棕/琥珀色亮带、禁整块色带擦过面板**；**短箭头（可见长度 < 80px）不加走线 / 流点特效**，要表达流向改用方框接力点亮（2026-11-02 定稿，见根级 `PAGE_FX.md` §3）。
-  4. 规格唯一来源：**`blueprint-ui-style`「动画/静态双版 SVG 站点架构」章（v4）**——效果种类、周期、速度、颜色、目录都以它为准（如禁止缩放类动画、目录用 `anim/`）；配方见站内 `images/anim/MOTION_KIT.md` 或旧版 `anim/MOTION_KIT.md` §4，通用技法见 `fireworks-tech-graph`「Animated SVG (for web-facing diagrams)」章。
+  4. 动效种类、周期、速度、配色和目录以 [静动双版规范](../blueprint-ui-style/references/anim-v4.md) 为准。配方见站内 `images/anim/MOTION_KIT.md` 或旧版 `anim/MOTION_KIT.md`。
 - PIL 生成的表格图（teal 表头 / PowerPro 对比图类）：按 `pil-table-render` skill 执行。
 
 ## 按改动选择的自查项
@@ -97,10 +97,10 @@ description: 维护 team-share VitePress 知识库与 team-share-public 独立�
 3. 目录链接落到对应标题，收起子节时高亮父项。历史注记默认关闭，鼠标和键盘都能开合。
 4. 导航标明当前页。每章可由分组和搜索到达。窄屏下菜单和本页目录互斥，页面无横向溢出。
 5. 顶栏只有一个 `#motionToggle`，420b 骨架预留按钮并由 `fx.js` 绑定，旧版缺少按钮时由引擎补齐。检查 `?motion=static` 下的完整性。
-6. **改图/换图三连**（2026-11-18 加）：`?v=` bump / 旧图快照进 `images/archive/<日期>/`（只追加）/ 按 `blueprint-ui-style` 的验证门及图版生命周期检查相关资源。
-7. **搜索索引同源**　420b 风格站点直接读取章节数据。另有独立索引的站点，`search-index.json` 与 `.js` 由同一脚本产出 + `--check` 守漂移（规则本体见 `blueprint-ui-style` 验证门 7）。
-8. **图内数字 == 正文数字**：同一量一种写法；Σ片==中心值、分母==中心（不变式本体见 `blueprint-ui-style/references/figure-pipeline.md`）。改数字时正文/表/图同一次提交一起改。
-9. **站点体检（按风险）**：改已建站点的图或数字时，Codex/ChatGPT 自主做与改动相关的检查即可。只有用户明确要求全站审计或图体检时，才按 `blueprint-ui-style/references/site-audit.md` 的 A0–A9 逐项执行。
+6. **换图上站**　按 [图生成与发布](../blueprint-ui-style/references/figure-pipeline.md) 先归档旧版，再更新主图和 `?v=`，核对相关资源。
+7. **搜索索引**　直接读取章节数据的站点沿用原机制。独立索引的 `search-index.json` 与 `.js` 由同一脚本生成，用 `--check` 核对。
+8. **数据一致**　正文、图和表同源更新。组成图的各部分之和与百分比分母均等于中心值。核对办法见 [图表数据与自查](../blueprint-ui-style/references/figure-pipeline.md)。
+9. **站点自查**　整站改版按页面类型查看桌面和窄屏效果。仅在用户明确要求全站审计或图体检时，按 [全站审计](../blueprint-ui-style/references/site-audit.md) 执行 A0–A9。
 10. **网站图注**：图注默认只写标题、必要口径/来源和关键解释。正文已说明的内容、过程信息、低价值元数据和重复图例删掉。单位、时间/版本、范围、现役/提案、假设、异常和不解释就会误读的关系必须保留。
 
-<!-- ymzhu 2026-12-25 10:23 -->
+<!-- ymzhu 2026-12-25 10:53 -->

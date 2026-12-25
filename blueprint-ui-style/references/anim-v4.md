@@ -1,6 +1,6 @@
 # 动画实战与 v4 运行时契约（切换零重载/动效质量标准/落地状态）
 
-> 2026-11-18 从 SKILL.md 原文整体迁出（内容未改，仅落位）。本文件是被指向的参考，不读不违规、只做得不够精细。
+> 仅在处理站点动效与静动双版时查阅。目录、旧版路径与归档规则见 [图生成与发布](figure-pipeline.md)。
 
 ## 站点图表动画化实战（2026-10-26 定稿；与本文件 v4 架构章冲突处，一律以 v4 为准）
 
@@ -8,14 +8,14 @@
 
 - **选型（两步门控）**：① 用途=传达数据进报告 → 可重绘；工具输出快照截图（CSV 报表截屏等）→ **keep 原样，重绘=伪造截图**。② 有源（数据在生成脚本里）+ 离散结构（表/条/环/框图）→ 重绘；无源（波形/照片）→ keep。
 - **动画架构**：入场一次性、绝不循环（forwards、总 ≤2.5s、元素默认态=最终完整态——`from` 态只在 keyframes 内生效）；循环只给持续特效——**v4 修订：稳态"肉眼可辨"标准（列车/脉冲/扫光/生长 ≥2 族）见 v4 架构章 §3，取代旧"温和 opacity≤0.5"上限**；同图 infinite 周期互异+相位错开（禁整图同步机械脉冲）保留；特效服务可视化语义（数据流方向/峰值强调/对比对/代际演进）保留。
-- **长页面下方图问题（v4 修订）**：入场动画在加载时播完、用户滚到时看不到 → **滚动重播用 `img.replaceWith(img.cloneNode())`**（重启 CSS 动画、零网络零闪跳）+ `loading="lazy"`；**禁止 `?v=Date.now()` 强制重载重播**——那是 v1–v3 切换错位的根因，2026-10-28 已全仓废除。
+- **长页面**。下方图片可用 `loading="lazy"`。需要滚动重播时按第 2 节重赋同一个 src，保留原节点和查看器事件。
 - **数据纪律**：数值从源脚本 **ast 逐字转录**（禁手抄），生成后双向核对（单元格数/`<text>` 节点数/扇区数逐一相等，含 −/→/— 码位）；数据表图尾零要跟 PNG 显示一致。环形图免手算弧线：`<circle pathLength="100">` + `stroke-dasharray="p 100-p"` + `dashoffset=25−cum`（12 点起顺时针）。
 - **硬约束**：纯 CSS `@keyframes`（无 JS/无外部引用/无外部字体）；`@media (prefers-reduced-motion:reduce){*{animation:none!important}}`；只用站点 :root 色板；**根元素必须显式数值 `width`/`height`（=viewBox 尺寸）**——`width="100%"` 在站点 `.lb-thumb{width:fit-content}` 包裹下无固有尺寸会塌缩成 0（2026-10-26 实测）。
 - **QA 双检查器**（`HK1V11/script/_chapter_viz/`）：`_svg_qa.py`（XML/无JS/无外联/reduced-motion/签名）+ `_svg_anim_qa.py`（infinite 动画含 opacity 0→1 / scale 0→1 入场语义即打回；逗号分隔多动画 shorthand 须分段解析）。
 - **上下文经济学**：数据图（条形/环形）手算几何易撑爆 subagent 上下文 → 让 subagent **写生成器脚本**（ast 取数+代码算几何+内置自检）再执行，实测可复跑（`gen_donut_svg.py`）。
 - **图面干净**：图内脚注和网站图注**不与页面正文重复**——口径说明页面 blockquote 已有的，图里直接删；只保留读者看图时必须知道的口径、来源、限制和关键解释。
 - **视觉验证（Windows 本机）**：Edge 无头截图 `msedge --headless=new --disable-gpu --user-data-dir=<每次新目录> --virtual-time-budget=8000 --screenshot=<png> <file:///…svg>`——**文件延迟落盘**（进程退出后 1–30s，轮询 `[ -f ]` 最多 ~40s 再判失败）；**一次工具调用只渲染一张**；中文走系统字体正常（cairosvg 无 CJK 出豆腐块，只适合结构自检）。诊断签名："直接 URL 能显示、页面里空白" = `<img>` 上下文问题（wrapper CSS/JS），先查 `.lb-thumb`/lightbox 包裹与 fit-content×百分比宽，不要疑文件本体/部署/缓存。
-- **聊天分享**：聊天附件预览不支持 SVG → 用 Edge 渲染法出 PNG 快照（放站点 `png_preview/` 本地存档，不提交进站点仓库）。
+- **聊天预览**。需要位图时用 Edge 渲染到临时目录，预览阶段不写站点。
 
 - **mermaid 流程图（内联 SVG，另一条动画化路径，2026-10-26 hk1v11 站点 ch05/06/09 实例）**：
   - **先验证 fence 真的渲染了**：```mermaid 块若没引入 mermaid.min.js + 调 `run()`，页面显示的是**原始代码块**（hk1v11 站点 3 章此前就是这个状态）——"动画化"之前先确认图本体存在。
@@ -27,18 +27,16 @@
 
 ## 动画/静态双版 SVG 站点架构（v4，2026-10-28 定稿，team-share 全仓库强制）
 
-> 背景：team-share-public 多站点（84 页 / 8 份 fx.js 副本）采用「动画版 + 静态版」双 SVG。用户定性两条：①动效不明显、可视化差；②切换按钮点击后页面错位。根因：v1–v3 的 img.src 交换 + `?v=Date.now()` 强制重载，img 无布局锁定，重载窗口图片塌陷 → 页面跳动（git 已连修三轮表面症状）。v4 = **零重载切换 + 电影感动效**。本章是架构契约；各站实现细节（kit CSS 全文、分图分工）在站点内 `anim/MOTION_KIT.md`。
+### 1. 文件契约
 
-### 1. 文件契约（三层不变量）
+| 文件 | 作用 |
+|---|---|
+| `images/svg/<name>.svg` | 静态事实源，内容完整，无动画、关键帧或隐藏初态 |
+| `images/anim/<name>.svg` | 动画版，与静态版的 viewBox、宽高、文字、坐标及配色一致 |
+| `images/tools/make_anim_<name>.py` | 只读静态版，确定性生成动画，无第三方依赖 |
+| `images/anim/MOTION_KIT.md` | 本站动效类名和分图说明 |
 
-| 文件 | 角色 | 铁律 |
-|---|---|---|
-| `<name>.svg`（原路径） | 静态版 = **事实源** | 人审通过的唯一版本；不含 animation/keyframes/隐藏初态 |
-| `anim/<name>.svg` | 动画版（生成物） | 与静态版同 viewBox/width/height；`<text>` 多重集、坐标、配色零改动 |
-| `anim/make_anim_<name>.py` | 生成器 | 确定性幂等（重跑输出字节一致）；只读静态版；零第三方依赖 |
-| `anim/MOTION_KIT.md` | 站内 kit 规范 | 动效类词汇表 + 逐图分工，是该站子代理的唯一事实源 |
-
-HTML 引用一律指向动画版（`anim/xxx.svg`）；无静态对照的单文件图两模式原样保留。
+双版图在 HTML 中引用带 `?v=` 的动画版，单文件图两种模式维持原样。旧站保留原目录。
 
 ### 2. 运行时切换契约（v4 核心：零重载，治错位）
 
@@ -47,14 +45,12 @@ HTML 引用一律指向动画版（`anim/xxx.svg`）；无静态对照的单文�
 3. **废除 `?v=Date.now()` 强刷**（v3 及之前"滚动重播"的做法）：强制重载必闪跳，一律禁止。
 4. **重播用同 src 重赋值**：需重播入场动画时 `img.src = img.src`——同值赋值触发 load 管线重启 SVG 内 CSS 动画（Chromium 实测有效）、零网络、**节点不变**。**禁止 `cloneNode()+replaceWith` 重播**（2026-10-28 事故：替换节点会丢失 lightbox 等外部 addEventListener 监听 → 全站图片点不开大图）。
 5. 模式优先级链：URL `?motion=static|anim` > sessionStorage(`motion-mode`) > `prefers-reduced-motion` > **anim（默认一律动画，2026-10-28 用户定稿）**。选择只在会话内记忆（关浏览器重置为动画）；localStorage 持久记忆已弃用（曾致用户点过一次静态后全站永久静态）；`html.page-static` kill 块保留。
-6. fx.js 是全仓库单一事实源：**9 处副本**（仓库根 + `site-template/` + 7 个文章站点目录；tj 为临时目录待删，不参与一致性）必须字节一致；任何改动后全站 84 处引用统一 bump `?v=N+1`。
+6. 修改共享 `fx.js` 时，按实际站点清单同步根目录、模板和使用同一引擎的站点副本，并更新受影响页面的 `?v=`。
 7. **动效开关放在顶部导航**。420b 单行导航在 `.nav-tools` 预留一个 `#motionToggle`，由 `fx.js` 绑定切换和状态。老站没有按钮时由引擎按导航布局注入。全页只保留一个开关，桌面和移动端都能操作，避免另写一套监听器。
-
-> 为何不内联 `<svg>`：内联可让页面 CSS 直接控制动画（理论最优），但 Chromium 拦截 `file://` 下的 fetch，而本地 file:// 截图验收是本 skill 标准流程；v4 预载交换在 file:// 与 https 行为一致。
 
 ### 3. 动效质量标准（v3 kit，用户定调"不要怕炫技"）
 
-> **单一来源声明（2026-11-02）**：本章是站点动画图规格的**唯一数值来源**（效果种类、周期、速度、颜色、目录）。`fireworks-tech-graph`「Animated SVG」章只给通用技法与不变量，两者冲突一律以本章为准。逐类配方与逐图分工见站内 `anim/MOTION_KIT.md`（范本：`hk1v11-longcode-420b-verification/anim/MOTION_KIT.md` v4.3）。
+> **单一来源声明（2026-11-02）**：本章是站点动画图规格的**唯一数值来源**（效果种类、周期、速度、颜色、目录）。`fireworks-tech-graph`「Animated SVG」章只给通用技法与不变量，两者冲突一律以本章为准。逐类配方与逐图分工见站内 `anim/MOTION_KIT.md`（范本：`hk1v11-longcode-420b-verification/images/anim/MOTION_KIT.md` v4.3）。
 
 **三幕叙事**：入场（一次性，总长 ≤2.5s，讲故事）→ 稳态（持续层，必须"肉眼可辨"）。
 
@@ -81,4 +77,4 @@ HTML 引用一律指向动画版（`anim/xxx.svg`）；无静态对照的单文�
 | hk1v11-synthesis-postpt-practice | 6 张 | 已迁 /anim/ 约定；fx.js v4 自动受益；动效升级按需另开任务 |
 | hk1v11-lc-cpuwr-history · synthesis-integration-flow-guide · 根站 | 若干 | fx.js v4 自动受益；既有动效口径维持用户 10-28 指示，不追改 |
 
-<!-- ymzhu 2026-12-24 19:17 -->
+<!-- ymzhu 2026-12-25 10:32 -->
